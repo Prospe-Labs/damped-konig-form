@@ -32,6 +32,7 @@ locate the critical point of the family nor identify the optimiser after the tra
 
 ## Licence
 
-The text and the source of the note are released under the Creative Commons Attribution 4.0 International
-licence (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ . Please cite as: Prospe Labs, "Loss of global
+Copyright © 2026 Prospe Labs. The text and the source of the note are released under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ ; the full text
+is in [LICENSE](LICENSE). Please cite as: Prospe Labs, "Loss of global
 optimality under local stability: the damped König form", preliminary version, 14 December 2026.

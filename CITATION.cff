@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use or discuss this note, please cite it as below."
+title: "Loss of global optimality under local stability: the damped König form"
+type: software
+authors:
+  - name: "Prospe Labs"
+date-released: "2026-12-14"
+license: CC-BY-4.0
+repository-code: "https://github.com/Prospe-Labs/damped-konig-form"
+preferred-citation:
+  type: unpublished
+  title: "Loss of global optimality under local stability: the damped König form"
+  authors:
+    - name: "Prospe Labs"
+  year: 2026
+  month: 12
+  notes: "Preliminary version, 14 December 2026"
+  url: "https://github.com/Prospe-Labs/damped-konig-form"

@@ -1,0 +1,839 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cost}{\mathcal{C}}
+\newcommand{\HS}{\mathrm{HS}}
+
+\title{Loss of global optimality under local stability:\\ the damped K\"onig form}
+\author{Prospe Labs}
+\date{Preliminary version, 14 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $0<\rho\le 1$ let $S_\rho=\sum_{k\ge0}(-1)^k\rho^{2k}P_{2k+1}$, where $P_j$ is the projection onto the $j$-th Gaussian Hermite chaos; $S_1$ is K\"onig's bilinear form. Let $V(\rho)$ be the supremum of $\langle a,S_\rho b\rangle$ over $\pm1$-valued $a,b$ on Gaussian space of arbitrary dimension, and $\Theta(\rho)=\frac{2}{\pi}\arsinh(\rho)/\rho$ the value of a common half-space. We prove:
+(i) the half-space is a strict local maximiser, up to a common rotation, for every $\rho<1$, and the global maximiser for $\rho\le 2/3$;
+(ii) in dimension two, an explicit pair of rotated half-planes, whose angle depends on the radius in the plane itself and needs no auxiliary coordinates, beats the half-space for every $\rho\in[0.9515,1]$;
+(iii) in every fixed dimension $n\ge2$, at the first $\rho$ where the half-space stops being optimal, two optimal pairs at positive distance coexist: the transition is discontinuous, although no second variation detects it;
+(iv) a degree-mixing law valid for every bounded Hermite multiplier (degree $k$ jumps to $k+2$ at rate $k^2$ and to $k-2$ at rate $k(k-1)$) preserves the half-space value and cannot increase the optimal value (the discrete step is proved in full, the passage to continuous time in outline); for the K\"onig family it makes $\rho$ times the optimal value convex in $\operatorname{arsinh}\rho$, so the half-space wins exactly on an initial interval; 
+(v) $\sup_\rho 1/V(\rho)<1.771$, so no game of this family yields a lower bound for the Grothendieck constant above $1.771$.
+The appendices give the free-dimensional statements: uniqueness of the half-space before the threshold, a second optimiser at positive distance at the threshold (Proposition~\ref{prop:second}), a strict change of slope there (Theorem~\ref{thm:slope}), and the exact local constant of an arbitrary Hermite multiplier. Section~\ref{sec:law} also shows that transport by the law cannot improve a bound on the Grothendieck constant. The numerical inequalities used in the proofs were checked in interval arithmetic.
+\end{abstract}
+
+\section{Introduction}
+The real Grothendieck constant $K_G$ is the supremum, over bilinear forms, of the ratio between their vector value and their classical ($\pm1$) value. For a Gaussian operator $Q=\sum_m q_mP_m$ with $q_1=1$ and vector value $1$, the standard discretisation argument gives $K_G\ge 1/\sup_{a,b=\pm1}\langle a,Qb\rangle$ \cite{HJM,BMMN}; this framework of Hermite projection games, with alternating signs, is proposed in \cite{JM}. The natural candidate for the classical optimum is a pair of half-spaces; when it wins, the lower bound is read off a closed formula.
+
+K\"onig's form corresponds to $q_m=(-1)^{(m-1)/2}$; if half-spaces were optimal for it, Krivine's bound $\pi/(2\log(1+\sqrt2))$ \cite{Krivine79} would be the exact value of $K_G$ \cite{Konig,BMMN}. They are not: they already lose in dimension two \cite{BMMN}, and in growing dimension the supremum equals $1$ \cite{XZ}. Here we damp the coefficients by $\rho^{m-1}$ and ask how long the half-space survives, how it fails, and what the family can yield.
+
+The answer has an interest of its own. The half-space never stops being a strict local maximiser, yet it loses: the new optimum does not grow out of the half-space, it appears at a distance.
+
+\paragraph{Prior work.} The mechanism of the rival in (ii), two half-planes rotated in opposite directions, is known at $\rho=1$ with the angle depending on auxiliary coordinates \cite{Krivine23,Li}. Half-spaces are known to be optimal for $\Pi_1-\tfrac12\Pi_3$ \cite{Saha}. Noise stability with a complex correlation parameter appears in \cite{Heilman}, at $\rho=1$. The best current bounds are $1.773\le K_G\le 1.7799$ \cite{HJM}. We found no treatment of $S_\rho$ for $0<\rho<1$ (search of 13 December 2026).
+
+\paragraph{What this note does not do.} It does not improve any bound on $K_G$: at $\rho=2/3$ the half-space gives $1.6751$, below Davie--Reeds \cite{DR}. It does not locate the critical point nor identify the second optimum, and statement (iii) is in fixed dimension; its free-dimensional counterpart is assembled in Appendix~\ref{app:slope}.
+
+\section{Notation}
+$c=\sqrt{2/\pi}$, $q=\rho^2$, $H=\arsinh(\rho)/\rho$, so that $\Theta(\rho)=c^2H$, and $R=\sqrt{1+q}$. With $U_z$ the Mehler operator, $S_\rho=\rho^{-1}\operatorname{Im}U_{i\rho}$ and $\|S_\rho\|_{2\to2}=1$. For signs $a,b$ write $h=(a+b)/2$, $k=(a-b)/2$, $D=\langle a,S_\rho b\rangle$, and $\sigma=\sgn s$ for a unit linear form $s$. The numbers $d_j=\binom{2j}{j}/(4^j(2j+1))$ are the squared chaos weights of a half-space divided by $c^2$.
+
+The vector value of $S_\rho$ is $1$: it is at most $1$ by Cauchy--Schwarz, and the unit vectors $X/|X|$ in dimension $n$ differ from $X/\sqrt n$ by $o(1)$ in $L^2$, while the latter lie in the first chaos.
+
+\section{Global optimality up to $2/3$ and local stability}
+\begin{theorem}\label{thm:23}
+If $0<\rho\le 2/3$ then $\langle a,S_\rho b\rangle\le c^2H$ for all signs $a,b$ in any dimension; in every finite dimension, equality holds only for a common half-space.
+\end{theorem}
+\begin{theorem}\label{thm:local}
+For fixed $\rho<1$ there is a neighbourhood of the common half-space, in the sign-change metric and up to a common rotation, in which $D<c^2H$ except at the half-space itself; the neighbourhood is uniform in the dimension.
+\end{theorem}
+
+\subsection{Choice of axis}
+It suffices to work in finite dimension (approximate in $L^2$; $\|S_\rho\|=1$). Choose the unit linear form $s$ maximising $M=\langle\sigma,S_\rho h\rangle$; on the compact sphere a maximiser exists and the derivative in every transversal direction vanishes, which is equivalent to \eqref{eq:stat} below.
+
+\begin{lemma}\label{lem:axis}
+If $q\le 4/9$ and $D\ge c^2H$, then $M>0.68\,c^2H$.
+\end{lemma}
+\begin{proof}
+Let $x=\|P_1h\|/c$. The largest eigenvalue of $-S_\rho$ is $q$ and $\|h\|^2+\|k\|^2=1$, so $D\ge c^2H$ forces
+\[
+\sum_{j\ge1}\big(q-(-q)^j\big)\|P_{2j+1}h\|^2\le c^2(1-q)(x^2-x_0^2),\qquad x_0^2=\frac{H-q/c^2}{1-q}.
+\]
+Testing $M$ on the axis of the dipole of $h$ and applying Cauchy--Schwarz with the same weights,
+\[
+\frac{M}{c^2}\ge x-\sqrt{\alpha(1-q)(x^2-x_0^2)}\ge x_0\sqrt{1-\alpha(1-q)},\qquad
+\alpha=\sum_{j\ge1}\frac{d_jq^{2j}}{q-(-q)^j}.
+\]
+One has $\alpha\le q/12+(\arcsin(q)/q-1-q^2/6)/(q(1-q))\le0.051$. The ratio $x_0^2/H^2$ decreases in $q$: its derivative has the sign of $H(H-\pi/2)+H'(1-q)(\pi q-H)$, negative because $H\le1$ and $-1/6\le H'\le0$. At $q=4/9$, $H\in(0.93771,0.93773)$ and $x_0\sqrt{0.949}/H>0.682$.
+\end{proof}
+
+\subsection{The rescaled line}
+Write $s=\pm Rr$, $r\ge0$, $d\tau(r)=e^{-r^2/2}dr$. For each player $i\in\{a,b\}$ let $S_i=\{i\ne\sigma\}$, $f_i=\sigma1_{S_i}$; at each radius and transversal point $y$, let $L_i$ and $\Delta_i$ be the half-sum and half-difference of the indicators $1_{S_i}(\pm Rr,y)$. Then $L_i^2+\Delta_i^2=L_i$, $|\Delta_i|\le\min(L_i,1/2)$ and $\Delta_i^2\le L_i/2$.
+
+Let $w(r)=\int_0^\infty\rho^{-1}\sin(\rho rt)\,d\tau(t)=r\,h_0(qr^2)$ with $h_0(z)=\int_0^1e^{-z(1-v^2)/2}dv$ (from $w'=1-qrw$, $w(0)=0$), and $d\mu=w\,d\tau$, of mass $m=H/R$. With $\cost_i=\E_y\int L_i\,d\mu$ and $\cost=\cost_a+\cost_b$,
+\begin{equation}\label{eq:cost}
+\cost=m-\frac{M}{c^2R},\qquad \frac{D-c^2H}{2c^2R}=-\cost+2J,\qquad J=\frac{\langle f_a,S_\rho f_b\rangle}{c^2R}.
+\end{equation}
+$\cost\ge0$ is the cost of the pair, and $\cost=0$ if and only if $a=b=\sigma$. By Lemma~\ref{lem:axis}, a pair with $D\ge c^2H$ and $q\le4/9$ has $\cost<0.32\,m$. Mehler's formula, with $\Pi_j$ the transversal degrees, gives
+\begin{multline*}
+J=\iint\Big[\frac{\sin(\rho rt)}{\rho}\sum_{j\ \mathrm{even}}(-1)^{j/2}\rho^j\langle\Pi_jL_a(r),\Pi_jL_b(t)\rangle\\
++\cos(\rho rt)\sum_{j\ \mathrm{odd}}(-1)^{\frac{j-1}2}\rho^{j-1}\langle\Pi_j\Delta_a(r),\Pi_j\Delta_b(t)\rangle\Big]d\tau(r)\,d\tau(t),
+\end{multline*}
+and stationarity of the axis reads
+\begin{equation}\label{eq:stat}
+\Pi_1\int(\Delta_a+\Delta_b)\,d\tau=0.
+\end{equation}
+
+\subsection{Two Hilbert--Schmidt norms}
+On $L^2(\mu)$ let $P$ and $N$ have kernels $\sin(\rho rt)/(\rho\,w(r)w(t))$ and $(\cos(\rho rt)-1)/(w(r)w(t))$. Then $P1=1$. By Jensen, $h_0(z)\ge e^{-z/3}$; with $d=1-2q/3$,
+\[
+\|P\|_\HS^2\le\frac{\arsinh^2(2\rho/d)}{4\rho^2},\qquad \|N\|_\HS^2\le\arsinh^2(\rho/d)-\tfrac14\arsinh^2(2\rho/d),
+\]
+using $\iint_{(0,\infty)^2}\frac{1-\cos(urt)}{rt}e^{-d(r^2+t^2)/2}\,dr\,dt=\tfrac12\arsinh^2(u/d)$. For $q\le4/9$,
+\begin{equation}\label{eq:hs}
+\|P|_{1^\perp}\|\le\sqrt{1.09^2-1}<4/9,\qquad\|P\|=1,\qquad\|N\|<0.475.
+\end{equation}
+
+\subsection{The constant part of the cosine}
+\begin{lemma}\label{lem:cos}
+For $0<\rho\le2/3$ and $|\Delta|\le1/2$ on a fibre, $\big|\int\Delta\,d\tau\big|^2\le1.007\int|\Delta|\,d\mu$.
+\end{lemma}
+\begin{proof}
+It suffices to take $q=4/9$, which minimises $w$ pointwise. Let $F(s)=\int(s-w(r))_+\,d\tau(r)$. We show $F(s)\le1.007\,s^2/2$ for $s\ge0$.
+
+For $s\ge\max w$, $F(s)=s\sqrt{\pi/2}-m$, and the quadratic $1.007s^2/2-s\sqrt{\pi/2}+m$ is nonnegative because $\pi/(4m)\le1.007$; in interval arithmetic $\pi/(4m)\in[1.00662613,1.00662614]$.
+
+For the interior, let $z=qr^2$, $h_0=h_0(z)$ and $J_0=1-zh_0=w'(r)$; also $J_0=h_0+2zh_0'$, so $2zh_0'=1-(1+z)h_0$. At a zero of $w'$ we have $w''=-qw<0$, hence $w$ has a single maximum ($w(0)=0$, $w>0$, and $w\to0$ since $h_0(z)<2/z$). For $0<s<\max w$, the two roots $r_-<r_+$ of $w=s$ give $F''(s)=\sum_\pm e^{-r_\pm^2/2}/|J_0(r_\pm)|$, and $F''(0^+)=1$ because $h_0(z)=1/z+1/z^2+O(z^{-3})$.
+
+Set $t=h_0/J_0$, $H_0=-h_0'/h_0$, $V=e^{-z/(2q)}/(h_0J_0^2)$ (derivatives in $z$). From the integral representation $0\le H_0\le1/3$, and
+\[
+t'/t=(1+t)/2-H_0,\qquad V'/V=-9/8+H_0+1+t.
+\]
+Up to a common positive factor, the $s$-derivative of each contribution to $F''$, divided by $s$, is $V(qt-(1-q))$ at $r_-$ and $V(1-q-qt)$ at $r_+$; we show both increase with $s$, so that $F''$ is convex in $s^2$.
+
+At $r_-$: $J_0>0$ and $J_0\le h_0$, so $t\ge1$, and $s$ increases with $z$. If $qt\ge1-q$ both factors are positive and increasing ($V'/V\ge-1/8+t>0$). Otherwise $1\le t<5/4$, $|qt-(1-q)|\le1/9$, $V'/V<1.46$ and $qt'\ge\frac49\cdot\frac23=\frac8{27}$, so the derivative of the product is at least $V(8/27-1.46/9)>0$.
+
+At $r_+$: $J_0<0$ and we claim $t\le-1/3$, i.e.\ $(z-3)h_0\le1$. For $z\le6$ this follows from $h_0<2/z$. For $z>6$, at a contact point with $1/(z-3)$ the derivative of $h_0-1/(z-3)$ equals $(6-z)/(z(z-3)^2)<0$, so $h_0$ cannot cross $1/(z-3)$ upwards, and $h_0\sim1/z$ at infinity. Then $1-q-qt>0$, $-qt'/(1-q-qt)\le\max(0,(1+t)/2-H_0)$, and the logarithmic $z$-derivative of the product is at most $-1/8+t+\max(H_0,(1+t)/2)\le-1/8$. On this branch $z$ decreases as $s$ increases, so the product increases with $s$.
+
+Hence $F''$ is convex in $s^2$ and starts at $1<1.007$; $F''-1.007$ changes sign at most once and, since $F(0)=F'(0)=0$, the maximum of $F-1.007s^2/2$ on $[0,\max w]$ is attained at an endpoint, where it is $\le0$.
+
+Finally, for $t\ge0$ and $s=2t/1.007$,
+\[
+2t\!\int\!|\Delta|\,d\tau-1.007\!\int\!|\Delta|\,d\mu=\int|\Delta|(2t-1.007w)\,d\tau\le\tfrac12\int(2t-1.007w)_+d\tau=\tfrac{1.007}2F(s)\le t^2,
+\]
+and $t=\int|\Delta|\,d\tau$ gives the claim.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:23}}
+Let $\eta=\sum_i\E_y\int\Delta_i^2\,d\mu\le\cost/2$. In even degrees the only part of norm above $4/9$ is the constant in $(r,y)$ jointly, contributing $2\cost_a\cost_b/m$ to $2J$; by \eqref{eq:hs} and $2uv\le u^2+v^2$ on the complement,
+\[
+2J_{\mathrm{even}}\le\tfrac49(\cost-\eta)+\tfrac59\,\cost^2/(2m).
+\]
+In odd degrees the $N$ part costs at most $0.475\,\eta$; the constant of the cosine has a nonpositive product in degree one by \eqref{eq:stat}, and multipliers of modulus at most $4/9$ from degree three on; Bessel and Lemma~\ref{lem:cos} give $2J_{\mathrm{odd}}\le0.475\,\eta+1.007\cdot\frac49\,\cost$. If $D\ge c^2H$ then $\cost<0.32\,m$ and
+\[
+2J\le\big[2.007\cdot\tfrac49+(0.475-\tfrac49)/2+0.16\cdot\tfrac59\big]\cost<0.997\,\cost.
+\]
+By \eqref{eq:cost}, $\cost=0$. \qed
+
+\subsection{Local stability, uniformly in $\rho$}
+\begin{proposition}\label{prop:unif}
+Let $[\rho',\rho'']\subset(0,1)$ and $\varepsilon>0$. There is $\cost_0>0$, depending only on $\varepsilon,\rho',\rho''$ and not on the dimension $n<\infty$, such that the following holds for every $\rho\in[\rho',\rho'']$: if the axis is chosen as in \S3.1, so that \eqref{eq:stat} holds, and $\cost=\cost_\rho$, $J=J_\rho$ are defined from it as in \eqref{eq:cost}, then $\cost\le\cost_0$ implies $2J\le(\rho^2+\varepsilon)\cost$.
+\end{proposition}
+\begin{proof}
+Throughout, $q''=\rho''^2$, $d''=1-\frac23q''>\frac13$, and every choice below depends only on $\varepsilon,\rho',\rho''$.
+
+(a) \emph{Radial operators.} The map $g\mapsto g\sqrt{w_\rho}$ is an isometry of $L^2(\mu_\rho)$ onto $L^2(\tau)$; it carries $P_\rho,N_\rho$ to operators $\widetilde P_\rho,\widetilde N_\rho$ with kernels $\sin(\rho rt)/(\rho\sqrt{w_\rho(r)w_\rho(t)})$ and $(\cos(\rho rt)-1)/\sqrt{w_\rho(r)w_\rho(t)}$ with respect to $\tau\otimes\tau$. Since $w_\rho(r)\ge re^{-q''r^2/3}$, $\sin^2x\le x$ and $\sin^4(x/2)\le x$ for $x>0$,
+\[
+|\widetilde K_P|^2e^{-\frac{r^2+t^2}2}\le\tfrac1{\rho'}e^{-d''\frac{r^2+t^2}2},\qquad |\widetilde K_N|^2e^{-\frac{r^2+t^2}2}\le4\rho''e^{-d''\frac{r^2+t^2}2},
+\]
+so by dominated convergence $\rho\mapsto\widetilde P_\rho,\widetilde N_\rho$ is continuous into Hilbert--Schmidt operators. By compactness, finitely many HS-balls of radius $\varepsilon/8$ cover both images; in each, choose a finite sum of products of functions in $C_c((0,\infty))$ within $\varepsilon/8$ of the centre. Every $\rho$ is then within $\varepsilon/4$ of one of finitely many such approximants. Transported back, their factors are $p=u/\sqrt{w_\rho}$ with $u$ supported in some $[\alpha,\beta]\subset(0,\infty)$, hence $\|p\|_\infty\le\|u\|_\infty\,(\alpha e^{-q''\beta^2/3})^{-1/2}=:K_1$, uniformly in $\rho$. (Factors that are merely bounded on $(0,\infty)$ would not do: $1/\sqrt{w_\rho}$ is unbounded both as $r\to0$ and as $r\to\infty$.) By Bessel and $\|L_i\|^2+\|\Delta_i\|^2\le\cost_i$, the approximation error in $2J$ is at most $(\varepsilon/4)\cost$. Cutting the transversal degrees at $J_0$ costs at most $\rho''^{J_0-1}M_{\rm op}\cost\le(\varepsilon/4)\cost$, where $M_{\rm op}=\sup_\rho\max(\|P_\rho\|,\|N_\rho\|)<\infty$ and the multipliers are $\rho^j$ in even and $\rho^{j-1}$ in odd degrees.
+
+(b) \emph{Retained terms.} Each is a product of two functions $G(y)=\int p\,L_i(r,y)\,d\mu_\rho(r)$ (or with $\Delta_i$) with $\|p\|_\infty\le K_1$. Then $\|G\|_1\le K_1\cost$, $\|G\|_\infty\le K_1$, so $\|G\|_{4/3}\le K_1\cost^{3/4}$, and by hypercontractivity and duality $\|\Pi_jG\|_2\le3^{j/2}K_1\cost^{3/4}$ for each fixed $j\le J_0$, independently of $\rho$ and $n$. The finitely many products are $O(\cost^{3/2})\le(\varepsilon/8)\cost$ once $\cost$ is small.
+
+(c) \emph{The constant of the cosine.} Let $I_i=\int_0^\infty\Delta_i\,d\tau$; its contribution to $2J$ is
+\[
+2\sum_{j\ \mathrm{odd}}(-1)^{(j-1)/2}\rho^{j-1}\langle\Pi_jI_a,\Pi_jI_b\rangle .
+\]
+In degree one, \eqref{eq:stat} applied to the \emph{full} integrals gives $2\langle\Pi_1I_a,\Pi_1I_b\rangle=-2\|\Pi_1I_a\|^2\le0$. For $j\ge3$ fix $\delta\in(0,1]$ and split $I_i=I_i^{\rm in}+I_i^{\rm out}$ at $r=\delta$.
+\begin{itemize}
+\item In$\times$in: ordering the radii and using $|\Delta_i|\le1/2$, $|\int_0^\delta\Delta_i\,d\tau|^2\le\int_0^\delta r|\Delta_i|\,d\tau\le(1+K\delta^2)\int L_i\,d\mu_\rho$ with $K=e^{q''/3}-1<\frac12$ (because $w_\rho(r)\ge re^{-q''r^2/3}$ and $\delta\le1$). By Bessel and $2uv\le u^2+v^2$ these terms give at most $\rho^2(1+K\delta^2)\cost$.
+\item Terms containing $I^{\rm out}$: by Cauchy--Schwarz in $r$, $\|I_i^{\rm out}\|_2\le M_\delta\sqrt{\cost/2}$ with $M_\delta^2=\sup_\rho\int_\delta^\infty e^{-r^2/2}w_\rho(r)^{-1}dr<\infty$ (this grows like $\log(1/\delta)$). Hence the degrees $j>J_1$ contribute at most $2\rho''^{J_1-1}(2\sqrt2M_\delta+M_\delta^2)\cost$. In the degrees $3\le j\le J_1$, truncate $1_{r>\delta}/w_\rho$ to $\delta<r<R_1$, where it is bounded uniformly in $\rho$; part (b) makes these terms $o(\cost)$, and the remainder $r\ge R_1$ is controlled by Cauchy--Schwarz, $\int_{R_1}^\infty r^{-1}e^{-d''r^2/2}dr\to0$.
+\end{itemize}
+Choose, in this order, $\delta\le1$ with $\rho''^2K\delta^2\le\varepsilon/8$; $J_1$ with $2\rho''^{J_1-1}(2\sqrt2M_\delta+M_\delta^2)\le\varepsilon/8$; $R_1$; and finally $\cost_0$ so that all the fixed-degree terms of (b) and (c) are at most $(\varepsilon/8)\cost$ each. Adding up, $2J\le(\rho^2+\varepsilon)\cost$.
+\end{proof}
+Theorem~\ref{thm:local} follows from \eqref{eq:cost} with $\varepsilon<1-\rho''^2$: for $0<\cost\le\cost_0$, $D-c^2H=2c^2R(-\cost+2J)<0$. Quantitatively, for every axis $u$, $c^2R\,\cost\le\langle\sigma_u,S_\rho(\sigma_u-h)\rangle\le\frac12(\|\sigma_u-a\|_2+\|\sigma_u-b\|_2)$, and conversely $\gamma(a\ne\sigma)+\gamma(b\ne\sigma)\le\frac{4R}{\sqrt\pi}\sqrt{\cost}$; so $\cost\to0$ exactly when both signs approach a common half-space, up to rotation. In infinite dimension the statement follows by cylindrical approximation with an almost optimal axis.
+
+\section{The planar rival}\label{sec:rival}
+\begin{theorem}\label{thm:rival}
+In dimension two, for every $\rho\in[0.9515,1]$ there are signs with $\langle a,S_\rho b\rangle>c^2H$. For $\rho\in[0.9594,1]$ one may take
+\[
+a=\sgn(x_1\cos\psi+x_2\sin\psi),\quad b=\sgn(x_1\cos\psi-x_2\sin\psi),\quad \psi=-0.126+0.08\,\frac{|x|^2}{1+\rho^2}.
+\]
+\end{theorem}
+The angle depends on the radius in the very plane where the sign is taken; no auxiliary block is needed.
+
+\subsection{Reduction to a sum of harmonics}
+Rescaling both entries of the Mehler kernel by $\sqrt{1+\rho^2}$ leaves independent standard normals $X,Y$ and the angle $\psi(X)=\beta_0+A|X|^2$, $\beta_0=-0.126$, $A=0.08$, independent of $\rho$. With $f,g$ the rescaled signs,
+\begin{equation}\label{eq:W}
+W(\rho):=\frac{\pi\rho}{2(1+\rho^2)}\Big(\langle a,S_\rho b\rangle-\frac{2}{\pi\rho}\arsinh\rho\Big)=\frac\pi2\,\E\big[(f(X)g(Y)-\sigma(X)\sigma(Y))\sin(\rho X\cdot Y)\big].
+\end{equation}
+Let $b_m(z)$ be the coefficient of $\cos(m\theta)$, $m$ odd, in $\arsinh(z\cos\theta)$, and $\kappa_m=1-2imA$. Then
+\begin{equation}\label{eq:harm}
+W(\rho)=\operatorname{Re}\sum_{m\ \mathrm{odd}}e^{2im\beta_0}\frac{b_m(\rho/\kappa_m)}{\kappa_m^2+\rho^2}-\frac{\arsinh\rho}{1+\rho^2}.
+\end{equation}
+Indeed, with both angles fixed, two half-plane signs with normals at angle $t$ give $\arsinh(\rho\cos t)/(1+\rho^2)$ (the arcsine law continued to $i\rho$); at fixed radii the angular integration only sees the sum of the angles. In harmonic $m$, the factors $e^{imA|X|^2}$, $e^{imA|Y|^2}$ change both Gaussian precisions from $1$ to $\kappa_m$; for real precision the rescaling replaces $\rho$ by $\rho/\kappa_m$ and gives $\kappa_m^{-2}$, and holomorphy extends this to $\operatorname{Re}\kappa_m>0$. For $m=2k+1$, $a_j=\binom{2j}j/4^j$, $\xi=\rho/(\kappa_m+\sqrt{\kappa_m^2+\rho^2})$ and $C_k=\sum_ja_ja_{j+k}\xi^{4j}$,
+\[
+b_m(\rho/\kappa_m)=\frac{2\xi(-\xi^2)^k}{m}\,(C_k+\xi^2C_{k+1}).
+\]
+
+\subsection{Three values}
+For $0\le\rho\le1$: $|\xi|\le1/2$, $|\kappa_m^2+\rho^2|\ge1$, and $|\xi|<1/4$ for $m\ge13$; the terms $m\ge13$ sum to less than $3.4\cdot10^{-9}$, and truncating each $C_k$ at $j\le9$ costs at most $16^{-10}/(1-1/16)$. Including remainders, in units of $10^{-6}$,
+\begin{equation}\label{eq:three}
+0.14<W(0.9594)<0.16,\qquad 185.10<W(0.9797)<185.13,\qquad 343.38<W(1)<343.41.
+\end{equation}
+
+\subsection{From three values to the interval}
+The characteristic function of $X\cdot Y$ is $(1+t^2)^{-1}$, so $\E|X\cdot Y|^3=6$ and $|W'''|\le6\pi$ by \eqref{eq:W}. The quadratic interpolating \eqref{eq:three} at $l=0.9594$, $c_0=0.9797$ and $1$ is concave with chord slope above $0.0084$, and the interpolation remainder gives
+\[
+W(\rho)\ge W(l)+0.0084(\rho-l)-\pi(\rho-l)|\rho-c_0|(1-\rho)\ge W(l)+\big(0.0084-\pi(1-l)^2/2\big)(\rho-l)>0.
+\]
+
+\subsection{A curved angle: from $0.9594$ to $0.9515$}
+With $\psi=p(|x|/\sqrt{1+\rho^2})$ and $p(u)=10^{-4}\sum_{j=0}^9\alpha_j\cos(2\pi ju/11)$, where
+\[
+(\alpha_0,\dots,\alpha_9)=(5099,-6553,-133,623,-17,-125,-71,113,-26,-13),
+\]
+the same kind of pair wins on $[0.9515,1]$. Since the correlation of the two angular signs is a periodic triangle whose second derivative consists of point masses,
+\[
+W(\rho)=-\frac2\pi\int_0^\infty\!\!\int_0^\infty xy\,e^{-(x^2+y^2)/2}\,t^2\int_0^1(1-v)\sin(\rho xy\cos(vt))\,dv\,dx\,dy,\qquad t=p(x)+p(y).
+\]
+A positive $64$-node rule in $v$, exact to degree $63$, and the trapezoidal rule in the radii (step $0.11$, $80$ nodes), computed in integer arithmetic, give $W(0.9515)>7.39\cdot10^{-7}$, $W(0.97575)\approx2.06094\cdot10^{-4}$ and $W(1)\approx3.72787\cdot10^{-4}$, with total error below $2\cdot10^{-10}$: the $v$-rule error is below $5\cdot10^{-11}$ (Bernstein ellipse of parameter $1.6$, on which the function is bounded by $50$); the trapezoidal error is below $4\cdot600/(e^{10\pi}-1)<6\cdot10^{-11}$ (Poisson summation and a contour shift by $\pm0.55i$, on which $|\operatorname{Im}p|<0.418$ and $|p|<1.444$); cutting the radii at $8.8$ costs less than $10^{-14}$; and the arithmetic error is below $10^{-12}$. The interpolating quadratic is concave, its chord slope exceeds $0.0076$, and the remainder costs at most $\pi(1-0.9515)^2/2<0.00370$ per unit of $\rho-0.9515$. Hence $W>0$ on $[0.9515,1]$. \qed
+
+\section{The transition is discontinuous}
+Fix $n\ge2$ and let $V_n(\rho)$ be the supremum over signs on $\R^n$. Let $\mathcal E=\{\rho\in(0,1):V_n(\rho)=\Theta(\rho)\}$ and $\rho_1=\sup\{\rho:(0,\rho]\subset\mathcal E\}$.
+\begin{theorem}\label{thm:jump}
+$2/3\le\rho_1<0.9515$, and at $\rho=\rho_1$ there are two distinct optimal pairs: the common half-space and a pair $(a,b)$ with $\cost(a,b)\ge\cost_0>0$, that is, at positive distance from every common half-space.
+\end{theorem}
+\begin{proof}
+1. \emph{Compactness and continuity.} In finite dimension and for $\rho<1$, $S_\rho$ is compact on $L^2(\gamma_n)$: on the $m$-th chaos, of finite dimension $\binom{n+m-1}{m}$, it acts by $0$ or $\pm\rho^{m-1}$. On compact subsets of $(0,1)$, $\|S_\rho-S_{\tilde\rho}\|_{2\to2}=\sup_k|\rho^{2k}-\tilde\rho^{2k}|$ is Lipschitz in $\rho$. Hence $|V_n(\rho)-V_n(\tilde\rho)|\le\|S_\rho-S_{\tilde\rho}\|_{2\to2}$, so $V_n$ is continuous; and, since $S_\rho$ is compact, $(\rho,a,b)\mapsto\langle a,S_\rho b\rangle$ is sequentially continuous for weak-$*$ convergence in the unit ball $\mathcal B$ of $L^\infty$.
+
+2. \emph{Optimisers are signs.} By Banach--Alaoglu, $\widetilde V_n=\max_{\mathcal B\times\mathcal B}\langle a,S_\rho b\rangle$ is attained. For $b\in L^\infty$, Mehler's formula with $z=i\rho$,
+\[
+(U_{i\rho}b)(w)=(2\pi(1+\rho^2))^{-n/2}\int_{\R^n}\exp\Big(-\frac{\sum_j(y_j-i\rho w_j)^2}{2(1+\rho^2)}\Big)b(y)\,dy,
+\]
+extends to an entire function of $w\in\mathbb C^n$ (the integrand is dominated on compact sets by $Ce^{-|y|^2/(4(1+\rho^2))}$), so $S_\rho b$ is real-analytic on $\R^n$. If $(a,b)$ is any maximiser, $\widetilde V_n\ge\Theta(\rho)>0$ gives $S_\rho b\not\equiv0$, so its zero set is null, and
+\[
+\widetilde V_n=\int a\,S_\rho b\,d\gamma_n\le\int|S_\rho b|\,d\gamma_n=\langle\sgn(S_\rho b),S_\rho b\rangle\le\widetilde V_n
+\]
+forces $a=\sgn(S_\rho b)$ a.e. Since $S_\rho$ is self-adjoint, likewise $b=\sgn(S_\rho a)$ a.e. Thus \emph{every} maximiser over $\mathcal B\times\mathcal B$ is a pair of signs, and $\widetilde V_n=V_n$.
+
+3. \emph{The first exit.} $\mathcal E$ is closed in $(0,1)$. By Theorem~\ref{thm:23}, $(0,2/3]\subset\mathcal E$; by Theorem~\ref{thm:rival}, lifted cylindrically from $\R^2$ to $\R^n$, $\mathcal E\cap[0.9515,1)=\emptyset$. Hence $2/3\le\rho_1<0.9515$, $\rho_1\in\mathcal E$, and there are $\rho_k\downarrow\rho_1$ with $V_n(\rho_k)>\Theta(\rho_k)$.
+
+4. \emph{Rivals stay away.} Apply Proposition~\ref{prop:unif} on $[\rho_1,(\rho_1+1)/2]$ with $\varepsilon<1-((\rho_1+1)/2)^2$: $\cost_\rho\le\cost_0$ implies $\langle a,S_\rho b\rangle\le\Theta(\rho)$ on that interval. For $k$ large, $\rho_k$ lies in it, so optimal pairs $(a_k,b_k)$ at $\rho_k$ satisfy $\cost_{\rho_k}(a_k,b_k)>\cost_0$.
+
+5. \emph{Limit.} Along a subsequence $(a_k,b_k)\to(a,b)$ weak-$*$. By step 1, $\langle a,S_{\rho_1}b\rangle=\lim V_n(\rho_k)=V_n(\rho_1)=\Theta(\rho_1)$, so $(a,b)$ is a maximiser and, by step 2, a pair of signs. With $h_k=(a_k+b_k)/2$, compactness gives $S_{\rho_k}h_k\to S_{\rho_1}h$ in $L^2$, and since $\|\sigma_u\|_2=1$ for every axis $u$,
+\[
+\Big|\max_u\langle\sigma_u,S_{\rho_k}h_k\rangle-\max_u\langle\sigma_u,S_{\rho_1}h\rangle\Big|\le\|S_{\rho_k}h_k-S_{\rho_1}h\|_2\to0.
+\]
+As $m(\rho)$ and $R(\rho)$ are continuous, $\cost_{\rho_k}(a_k,b_k)\to\cost_{\rho_1}(a,b)$, hence $\cost_{\rho_1}(a,b)\ge\cost_0>0$. Finally, for every axis $u$, $c^2R\,\cost_0\le\frac12(\|\sigma_u-a\|_2+\|\sigma_u-b\|_2)$, an explicit positive distance from the whole orbit of common half-spaces.
+\end{proof}
+\begin{remark}
+(a) The argument applies at every boundary point of $\mathcal E$ approached from outside. (b) This is a first-order transition: the optimum does not deform away from the half-space, and the second variation is blind to it. (c) In free dimension $S_\rho$ is not compact; the corresponding statement uses the graded limit space and the compactness theorem of Appendices~\ref{app:graded} and~\ref{app:compact}, and is assembled at the end of Appendix~\ref{app:slope}. The shape of the second optimum remains open.
+\end{remark}
+
+\section{A degree-mixing law and convexity}\label{sec:law}
+This section is independent of the previous ones. In it $c_k$ denotes the coefficients of a pair of signs, while the constant $c=\sqrt{2/\pi}$ occurs only through $c^2$, and $W$ is the function of Theorem~\ref{thm:convex}, not the auxiliary function of Section~\ref{sec:rival}. For a bounded real sequence $t=(t_k)_{k\ge0}$ write
+\[
+V(t)=\sup_{a,b=\pm1}\sum_kt_k\langle a,P_kb\rangle,\qquad \Theta(t)=\sum_{k\ \mathrm{odd}}w_kt_k,\qquad w_{2j+1}=\frac2\pi\,\frac{\binom{2j}j}{4^j(2j+1)},
+\]
+the supremum being over Gaussian space of arbitrary dimension; $\Theta(t)$ is the value of a common half-space, the $w_k$ being the Taylor coefficients of $\frac2\pi\arcsin u$. For any pair, $\sum_k|\langle a,P_kb\rangle|\le1$.
+
+\subsection{One step: normalise, then project}
+For standard normals $X,Y$ in $\R^d$ with correlation $uI_d$ let $R_d(u)=X\cdot Y/(|X||Y|)$ and define the matrix $M_d$ by $\E R_d(u)^k=\sum_mM_d(k,m)u^m$. Each row of $M_d$ is a probability vector: its entries are the squared norms of the Hermite projections of the unit tensor $(X/|X|)^{\otimes k}$.
+\begin{proposition}\label{prop:step}
+For every $d\ge1$ and bounded $t$: $\Theta(M_dt)=\Theta(t)$ and $V(M_dt)\le V(t)$.
+\end{proposition}
+\begin{proof}
+Let $a,b$ be signs on $\R^n$ and $c_k=\langle a,P_kb\rangle$. Draw an $n\times d$ matrix $G$ with independent standard normal entries and set $a_G(x)=a(Gx/|x|)$, $b_G(y)=b(Gy/|y|)$ on $\R^d$. Conditionally on $(X,Y)$, the vectors $GX/|X|$ and $GY/|Y|$ are standard normal in $\R^n$ with correlation $R_d(u)$, so by Mehler's formula
+\[
+\E_G\,\E\,a_G(X)b_G(Y)=\sum_kc_k\,\E R_d(u)^k=\sum_mu^m\sum_kc_kM_d(k,m).
+\]
+Comparing coefficients of $u^m$, $\E_G\langle a_G,P_mb_G\rangle=\sum_kc_kM_d(k,m)$, hence
+\[
+\sum_kc_k(M_dt)_k=\E_G\sum_mt_m\langle a_G,P_mb_G\rangle\le V(t).
+\]
+Taking the supremum over $(a,b)$ gives the inequality. If $a=b=\sgn(v\cdot z)$ then $a_G=b_G=\sgn(G^{\!\top}v\cdot x)$ is again a common half-space for almost every $G$, so every term equals $\Theta(t)$; applying this to all $t$ gives $wM_d=w$.
+\end{proof}
+No rearrangement inequality is used: the only geometric input is that the random map $x\mapsto Gx/|x|$ sends half-spaces to half-spaces. Random Gaussian projection is of course the basic step of Krivine-type rounding schemes \cite{BMMN} (``random projection followed by random rounding''); what seems to be new here is to normalise the argument \emph{before} projecting, which makes the map act on the Hermite degrees by an explicit Markov chain. We found neither this chain nor the convexity below in the literature (search of 14 December 2026).
+
+\subsection{The generator}
+A second-order expansion of $R_d=C/\sqrt{AB}$ around the mean of $(A,B,C)=d^{-1}(|X|^2,|Y|^2,X\cdot Y)$ gives, for fixed $k$ and $|u|<1$,
+\[
+\E R_d(u)^k=u^k+\frac1{2d}\big[k(k-1)u^{k-2}(1-u^2)^2-ku^k(1-u^2)\big]+o(d^{-1}).
+\]
+The bracket equals $k(k-1)u^{k-2}-k(2k-1)u^k+k^2u^{k+2}$, so $2d(M_d-I)\to\mathcal L$ row by row, with
+\begin{equation}\label{eq:gen}
+(\mathcal Lt)_k=k(k-1)(t_{k-2}-t_k)+k^2(t_{k+2}-t_k).
+\end{equation}
+This is the generator of the jump process on degrees with rates $k\to k+2$ at rate $k^2$ and $k\to k-2$ at rate $k(k-1)$; the weights $w$ satisfy the detailed balance $w_kk^2=w_{k+2}(k+2)(k+1)$. (The process does not explode, since $\mathcal L$ applied to $k\mapsto k$ is $2k$.)
+\begin{theorem}[degree-mixing law]\label{thm:law}
+Let $Q_\tau=e^{\tau\mathcal L}$ be the semigroup of this process acting on bounded sequences. Then for all $\tau\ge0$,
+\[
+\Theta(Q_\tau t)=\Theta(t),\qquad V(Q_\tau t)\le V(t).
+\]
+In particular, if half-spaces are optimal for $t$, they are optimal for $Q_\tau t$.
+\end{theorem}
+\begin{proof}[Proof (outline)]
+Iterate Proposition~\ref{prop:step} $\lfloor2d\tau\rfloor$ times and let $d\to\infty$. For a fixed starting degree, the mass of the row of $M_d$ off the diagonal is $O_k(1/d)$, so no mass escapes in the limit and the chains converge in law to the jump process (stop the process above a level $R$, where everything is finite-dimensional, and let $R\to\infty$ using non-explosion). Pointwise convergence of the multipliers suffices for each pair because $\sum_k|c_k|\le1$.
+\end{proof}
+
+\subsection{Convexity for the K\"onig family}
+Let $t_k(r)=\operatorname{Im}(ir)^k$, the multipliers of $K_r=rS_r$, and $\theta=\arsinh r$. Since $t_{k+2}=-r^2t_k$, \eqref{eq:gen} gives
+\begin{equation}\label{eq:curv}
+(\mathcal Lt)_k=-(1+r^2)\,\frac{d^2}{d\theta^2}\,t_k(\sinh\theta),
+\end{equation}
+because $\frac{d^2}{d\theta^2}r^k=r^k\big(k(k-1)r^{-2}+k^2\big)$ for $r=\sinh\theta$.
+\begin{theorem}\label{thm:convex}
+$W(\theta)=\sup_{a,b}\langle a,K_{\sinh\theta}b\rangle$ is convex on $0<\theta<\arsinh1$. Consequently $W(\theta)/\theta$ is non-decreasing, and the set of $r$ for which the half-space is optimal for $S_r$ is an initial interval $(0,r_*]$.
+\end{theorem}
+\begin{proof}
+For these multipliers $Q_\tau t=t+\tau\mathcal Lt+O(\tau^2)$ uniformly in $k$, since $\mathcal Lt$ and $\mathcal L^2t$ are bounded by the geometric decay. Fix an interior $\theta$ and coefficient sequences $c$ of pairs with $\sum_kc_kt_k\to W(\theta)$. Theorem~\ref{thm:law} gives $\sum_kc_k(Q_\tau t)_k\le W(\theta)$, hence in the limit $\sum_kc_k(\mathcal Lt)_k\le0$, that is, by \eqref{eq:curv}, the curve $\vartheta\mapsto\sum_kc_kt_k(\sinh\vartheta)$, which lies below $W$ and touches it at $\theta$, has non-negative second derivative there. If $W$ rose above a chord, subtracting the chord and a small strictly concave parabola would produce an interior positive maximum of the difference, where a touching curve would need a negative second derivative; contradiction. Finally the half-space gives the line $c^2\theta$, $W(0)=0$ and $W\ge c^2\theta$; a convex function vanishing at $0$ has $W(\theta)/\theta$ non-decreasing, so $\{W=c^2\theta\}$ is an initial interval.
+\end{proof}
+\begin{remark}
+In a fixed dimension the one-step map changes the dimension, and convexity is obtained instead from the exact curvature identity
+$(1+r^2)\,\partial_\theta^2\langle a,K_rb\rangle=\sum_{i,j}(X_{E_{ij}}-C_{E_{ij}})+X_D+r^2C_D$, where for a linear field $E$, $X_E=\frac12(\langle Ea,EK_rb\rangle+\langle Eb,EK_ra\rangle)$ and $C_E=\langle Ea,K_rEb\rangle$, $E_{ij}=x_i\partial_j$, $D=\sum_iE_{ii}$; at a maximiser $X_E\ge|C_E|$ by deforming both signs along $e^{tM}$. We checked this identity in exact rational arithmetic on random polynomials in dimensions $1,2,3$.
+\end{remark}
+\begin{remark}[What is proved beyond this section]
+With two further ingredients, a sharp local constant and a comparison of the deficit $c^2\theta-\langle a,K_rb\rangle$ with a positive functional built from real noise, one obtains in free dimension as well as in each fixed dimension $n\ge2$: before $r_*$ the common half-space is the unique optimiser up to rotation; at $r_*$ a second optimiser exists at positive distance; and $V'_-(r_*)=\Theta'(r_*)<V'_+(r_*)$. Together with Theorems~\ref{thm:23} and~\ref{thm:rival}, $2/3\le r_*<0.9515$, with strict inequality on the left in each fixed dimension. These proofs have been written and independently read. The comparison and the change of slope are proved in Appendix~\ref{app:slope}, and the sharp local constant in Appendix~\ref{app:local} (Theorem~\ref{thm:localconst}, for general Hermite multipliers); the graded limit space and the compactness theorem in free dimension are in Appendices~\ref{app:graded} and~\ref{app:compact}. Theorem~\ref{thm:jump} above is the fixed-dimension shadow of this statement.
+\end{remark}
+
+\subsection{What the law cannot do}
+The law moves optimality from one form to another. It cannot, by itself, produce a better constant. Recall that a bound $V(t)\le v$ for a sequence with $t_1>0$ is used through the ratio $t_1/v$ (Introduction).
+\begin{proposition}[transport does not improve the constant]\label{prop:nogain}
+Let $g^{(1)},\dots,g^{(N)}$ be bounded sequences with $V(g^{(i)})\le v_i$, $v_i>0$; let each $M^{(i)}$ be a finite product of matrices $M_d$ and $Q_\tau$; and let $t=\sum_im_iM^{(i)}g^{(i)}$ with $m_i\ge0$, not all zero. The bound that Proposition~\ref{prop:step}, Theorem~\ref{thm:law} and the subadditivity of $V$ give is $V(t)\le\sum_im_iv_i$, and
+\[
+\frac{t_1}{\sum_im_iv_i}\ \le\ \max_i\frac{\sup_kg^{(i)}_k}{v_i}.
+\]
+In particular, if $g^{(i)}_1=\sup_kg^{(i)}_k$ for every $i$ (as for $P_1$, for $P_1-\mu P_3$ with $\mu\ge0$, and for the damped K\"onig sequences $g_k=(-1)^{(k-1)/2}\rho^{k-1}$, $0<\rho\le1$, whose entries have modulus at most $g_1=1$), the ratio obtained for $t$ never exceeds the best of the ratios $g^{(i)}_1/v_i$ one started from.
+\end{proposition}
+\begin{proof}
+$M_d$ and $Q_\tau$ have non-negative entries and rows of sum one, hence so has each $M^{(i)}$, and $(M^{(i)}g^{(i)})_1\le\sup_kg^{(i)}_k$. Therefore $t_1\le\sum_im_i\sup_kg^{(i)}_k\le\max_i\big(\sup_kg^{(i)}_k/v_i\big)\sum_im_iv_i$.
+\end{proof}
+\begin{remark}
+(a) The proof uses only that the matrices are stochastic. It therefore covers every monotonicity obtained by composing the signs with a random Gaussian map: for a measurable $\psi:\R^d\to S^{N-1}$ and an $n\times N$ Gaussian matrix $G$, the functions $a(G\psi(x))$, $b(G\psi(y))$ give, exactly as in Proposition~\ref{prop:step}, $V(M_\psi t)\le V(t)$ with $M_\psi(k,m)=\|P_m\psi^{\otimes k}\|^2$, again a stochastic matrix ($\psi(x)=x/|x|$ is $M_d$). (b) Dually, Theorem~\ref{thm:law} says that the closed convex hull of the coefficient sequences $(\langle a,P_kb\rangle)_k$ of all pairs of signs is mapped into itself by $c\mapsto cQ_\tau$; on odd degrees this is a reversible Markov semigroup whose stationary distribution is the sequence $w$ of the half-space ($\sum_{k\ \mathrm{odd}}w_k=1$). (c) Stochastic matrices also contract the supremum norm, so the proposition holds with $t_1$ and $\sup_kg^{(i)}_k$ replaced by $\sup_k|t_k|$ and $\sup_k|g^{(i)}_k|$; the latter is the operator norm of $\sum_kg^{(i)}_kP_k$, which bounds its vector value. Thus a form with a coefficient larger than $g_1$ offers no way around. (d) Consequently a lower bound for $K_G$ beyond those already known for the forms one starts from needs a direct argument for the new form itself; this is why the law does not turn the K\"onig family, or any other, into a record. (e) We did not find the proposition in the literature (search of 14 December 2026). The nearest statements we know concern the other side or particular forms: Naor and Regev prove that Krivine schemes are optimal for the upper bound \cite{NR}, and \cite{Li} remarks, for forms improving K\"onig's, that the associated pairs do not improve the bound on $K_G$.
+\end{remark}
+
+\section{Consequence: the ceiling $1.771$}\label{sec:ceiling}
+\begin{theorem}\label{thm:ceiling}
+$V(\rho)>1/1.771$ for every $\rho\in(0,1]$; hence $\sup_\rho1/V(\rho)<1.771$.
+\end{theorem}
+\begin{proof}
+Up to $\rho=0.967$ use the half-space: $\pi\rho/(2\arsinh\rho)$ increases and is below $1.77067$ at $0.967$. Above, with input $(x,u)\in\R^2\times\R^d$ and $k=(d+2)/2$, take
+\[
+f_\pm=\sgn(x_1\cos p\pm x_2\sin p),\qquad p=b_0+\frac{A|x|^2+B_0|u|^2}{1+\rho^2},
+\]
+with $(d,A,B_0,b_0)=(8,0.070,0.135,-0.665)$ on $[0.967,0.979]$ and $(10,0.066,0.140,-0.820)$ on $[0.979,1]$. As in Section~\ref{sec:rival}, with $\kappa_m=1-2imA$ and $\lambda_m=1-2imB_0$,
+\[
+L(\rho):=\frac{\pi\rho}{2(1+\rho^2)^k}\langle f_+,S_\rho f_-\rangle=\operatorname{Re}\sum_{m\ \mathrm{odd}}\frac{e^{2imb_0}\,b_m(\rho/\kappa_m)}{(\kappa_m^2+\rho^2)(\lambda_m^2+\rho^2)^{k-1}}
+\]
+(in the auxiliary coordinates the sine integrates to zero by parity and the cosine with the quadratic phases gives $(\lambda_m^2+\rho^2)^{-d/2}$). We need $G(\rho)=L(\rho)-\pi\rho/(3.542(1+\rho^2)^k)>0$. At the nodes $\rho_\ell$, $\ell=0,1,2,3$, $10^6G$ equals (error below $0.002$, five harmonics; the tail $m\ge11$ costs less than $8.2\cdot10^{-10}$)
+\begin{align*}
+d=8,\ \rho_\ell=0.967+0.004\ell:&\quad 4.18490,\ 4.39322,\ 3.33181,\ 1.07384;\\
+d=10,\ \rho_\ell=0.979+0.007\ell:&\quad 2.54843,\ 6.21948,\ 7.06576,\ 5.41176.
+\end{align*}
+One has $|L''''|\le\frac\pi2\E(X\cdot Y)^4=\frac\pi2\cdot3n(n+2)<800$ ($n=2k$) and, by Cauchy's estimate on a disc of radius $1/2$, the rational part has fourth derivative below $2400$; so $|G''''|<4000$. The Bernstein coefficients of the interpolating cubic of $10^6G$ all exceed $1$ (minimum $1.07184$), and the remainder is at most $4000\cdot0.007^4/24<0.401\cdot10^{-6}$. Hence $G>0$ on both intervals.
+\end{proof}
+In interval arithmetic the smallest margin is $1.771-1/V\ge63.0886\cdot10^{-6}$, near $\rho=0.979$. At $\rho=0.9775$ the $d=8$ pair gives $1/D=1.7708799$, where the half-space would suggest $1.7743238$.
+
+\section{Verification}
+The readers and checkers mentioned below are automated; where a reading is called independent, the reader belongs to a different model family from the author of the text read, and comparisons of transcriptions were in addition made by a checker of the same family as the transcriber. Each proof in Sections~3, \ref{sec:rival} and~\ref{sec:ceiling} was read line by line by a second, independent reader, and the numerical values were reproduced by independent formulas (direct quadrature). The $191$ numerical inequalities used were checked in interval arithmetic (Arb, $256$ bits) by two independent checkers: $191$ of $191$ pass. Analytic dependencies assumed by that check: the bounds $|W'''|\le6\pi$ and $|G''''|<4000$, proved above.
+
+Proposition~\ref{prop:unif} and Theorem~\ref{thm:jump} are new. A second, independent reading of their first version found two errors in the proof of Proposition~\ref{prop:unif} (a single radial approximation cannot serve a whole interval of $\rho$; approximating factors must have compact support in $(0,\infty)$) and six gaps (the full-integral use of \eqref{eq:stat} in degree one, the cross terms and a second degree cut in part (c), the sign property of every maximiser, and the joint continuity of the cost in Theorem~\ref{thm:jump}). The proofs above incorporate all the repairs proposed in that reading, and the corrected text was then re-read step by step by the same reader, with no further error or gap found. Appendix~\ref{app:slope} transcribes a proof that was independently read in its original form; a line-by-line comparison of a first transcription with that original found three omitted steps and one misstated constant, all restored here; a second comparison confirmed the restoration and asked for further sentences of the original, now included. Proposition~\ref{prop:nogain} and the remark after it are new in this draft; they were read by an independent reader, who redid the proofs (including non-explosion of the chain, the row sums of $M_\psi$ and the dual statement) and found no error; part (c) of that remark was added after this reading, following a suggestion of the reader. Two linking sentences were added in Appendix~\ref{app:compact} at the request of the comparison. Finally the complete text, including Section~\ref{sec:law} and every sentence added outside the transcriptions, was read once more by the independent reader; that reading found no mathematical error, and its editorial points are incorporated. Appendix~\ref{app:local} is a sentence-by-sentence transcription of a proof that was independently read in its original form; two symbols used twice in the original were renamed, one sentence fixing the bracket convention was added, one paragraph outside the scope of this note was left out, and a sentence-by-sentence comparison with the original by an independent reader found no omission or change of meaning. Appendices~\ref{app:graded} and~\ref{app:compact} are transcriptions of the same kind, of proofs independently read in their original form; passages outside the scope of this note were left out, the standard results they rest on are listed, with references, at the start of Appendix~\ref{app:graded}; a sentence-by-sentence comparison with the originals found one mistranslation and two paragraphs dropped by mistake, all corrected.
+
+\section{Open problems}
+\begin{enumerate}
+\item The value of the threshold $r_*$ (by Theorem~\ref{thm:convex} the set of $r$ for which the half-space is optimal is an initial interval, in free dimension as well), and whether the thresholds of different dimensions coincide.
+\item The shape of the second optimum at the critical point.
+\item Which bounded multiplier sequences $t$ have optimal half-spaces: the degree-mixing law gives a direction of preservation, not a classification.
+\item Improving $2/3$, e.g.\ by charging the constant of the cosine only on fibres where it is large.
+\end{enumerate}
+
+\appendix
+\section{The exit has a strict change of slope}\label{app:slope}
+This appendix proves the comparison behind the last remark of Section~\ref{sec:law}. Three symbols change meaning here: $D$ is the dilation field (not the value $\langle a,S_\rho b\rangle$ of Section~2), $h$ is $(\sigma-b)/2$ from the third subsection on (not the half-sum $(a+b)/2$), and $p$ is a function of $\theta$. We use $K_r=\operatorname{Im}U_{ir}$, $r=\sinh\theta$, $q=r^2$, $W(\theta)=\sup_{a,b}\langle a,K_rb\rangle$ and the deficit
+\[
+g(\theta,a,b)=c^2\theta-\langle a,K_rb\rangle .
+\]
+By Theorem~\ref{thm:convex} the zeros of $W-c^2\theta$ form an initial interval $[0,\theta_*]$; we assume $0<\theta_*<\arsinh1$ and put $q_{\max}=\sinh^2\theta_*<1$.
+
+\subsection{The equation satisfied by the deficit}
+Work in a finite dimension $n$. For a linear field $E=(Mx)\cdot\nabla$ and a functional $\Phi$ of the two players, $V^a_E\Phi$ is the derivative of $\Phi$ when $a(x)$ is replaced by $a(e^{tM}x)$, and $V^b_E$ likewise; $E_{ij}=x_i\partial_j$, $D=\sum_iE_{ii}$, and $\mathsf R=(2|x|^2-n-1)D$ (its first derivative is defined with a smooth cut-off and a limit). Define
+\begin{equation}\label{eq:G}
+2\mathcal G_q=\sum_{i,j}(V^a_{E_{ij}}+V^b_{E_{ij}})^2+(V^a_D)^2+(V^b_D)^2-2q\,V^a_DV^b_D-V^a_{\mathsf R}-V^b_{\mathsf R}.
+\end{equation}
+We only apply $\mathcal G_q$ to sums of Mehler bilinear forms and constants. \emph{At a minimum of $\Phi$ over the ball $|a|,|b|\le1$, $\mathcal G_q\Phi\ge0$.} Indeed the formulas hold for signs and for functions of modulus at most one, the flow of a field with compact cut-off is an admissible change of variable, and linear flows preserve the ball, so first derivatives vanish and second derivatives are non-negative; the dilation block is the Hessian in the two dilation parameters contracted with $\begin{psmallmatrix}1&-q\\-q&1\end{psmallmatrix}$, which is positive semidefinite for $0\le q\le1$; and the first derivative along the cut-off field vanishes, the cut-off being removed because the kernels involved and their derivatives decay like a Gaussian times a polynomial (use cut-offs on growing balls, with uniformly bounded derivatives). The second derivatives along linear flows are justified by a change of variables in the Mehler integral: for $a_t(x)=a(e^{tM}x)$ the two $t$-derivatives fall on the kernel and on the Jacobians, are dominated locally by a polynomial times an integrable Gaussian, and coincide with the formal expressions obtained by integration by parts; no regularity of the signs is needed. The same domination holds for the real-noise kernels $R_z$ used below, and for the forms $F_{aa}$, $F_{bb}$: their exponent is at most $-(|x|^2+|y|^2)/(2(1+z))$.
+
+For a bilinear form $F(a,b)=\langle a,Kb\rangle$ with $K$ a Mehler-type kernel, the Gaussian adjoint $E^*=-E+x\cdot Mx-\operatorname{tr}M$ gives $\langle E^2a,H\rangle=-\langle Ea,EH\rangle+\langle(x\cdot Mx-\operatorname{tr}M)Ea,H\rangle$. Summing over $E_{ij}$ the last field is $(|x|^2-1)D$, for $D$ it is $(|x|^2-n)D$, and the sum is exactly $\mathsf R$. Hence, with $X=\sum_{ij}X_{E_{ij}}$, $C=\sum_{ij}C_{E_{ij}}$, $L=X_D$, $J=C_D$ in the notation of the remark after Theorem~\ref{thm:convex},
+\begin{equation}\label{eq:GF}
+\mathcal G_qF=-X+C-L-qJ,
+\end{equation}
+and the curvature identity of that remark reads
+\begin{equation}\label{eq:Hg}
+\mathcal Hg=0,\qquad \mathcal H=(1+q)\partial_\theta^2+\mathcal G_q ,
+\end{equation}
+for a fixed pair $(a,b)$.
+
+\subsection{The same operator on real noise}
+For $0<z<1$ let $R_z=\sum_{k\ \mathrm{odd}}z^kP_k$, $\phi=\arcsin z$, $F_{ab}(z)=\langle a,R_zb\rangle$ and $J_{ab}(z)=\langle Da,R_zDb\rangle$. The matrix $(J_{ij})_{i,j\in\{a,b\}}$ is positive semidefinite: for polynomials it is the Gram matrix of $R_z^{1/2}Da,R_z^{1/2}Db$, and the general case follows by $L^2$-continuity of the regularised forms. Repeating the algebra with $t_{m+2}=z^2t_m$ gives $-X+C-L+z^2J=(1-z^2)\partial_\phi^2F_{ab}$ (we also checked this in exact arithmetic), hence
+\begin{equation}\label{eq:GR}
+\mathcal G_qF_{ab}=(1-z^2)\partial_\phi^2F_{ab}-(q+z^2)J_{ab},\qquad
+\mathcal G_qF_{aa}=(1-z^2)\partial_\phi^2F_{aa}+(1-z^2)J_{aa},
+\end{equation}
+and likewise for $F_{bb}$; in the second identity the same flow acts on both entries, so the dilation cross term has coefficient $+1$. The extension beyond polynomials is only of identities in each degree, and passes by density. Fix $z$ small with $2z^2<1-q_{\max}$, a number $M>\frac{1-z^2}{1-q_{\max}-2z^2}>1$, and
+\begin{equation}\label{eq:Psi}
+\Psi=2c^2\phi-F_{aa}-F_{bb}+M\,(F_{aa}+F_{bb}-2F_{ab}).
+\end{equation}
+The extra terms in \eqref{eq:GR} add up to $(M-1)(1-z^2)(J_{aa}+J_{bb})+2M(q+z^2)J_{ab}\ge0$ by Cauchy--Schwarz and the choice of $M$; the term $2c^2\phi$ has zero second derivative in $\phi$ and $M$ is kept constant, so
+\begin{equation}\label{eq:GPsi}
+\mathcal G_q\Psi\ge(1-z^2)\,\partial_\phi^2\Psi\qquad(0\le q\le q_{\max}).
+\end{equation}
+
+\subsection{A positive quantity that detects the common half-space}
+Choose the unit axis $s$ along $P_1(a+b)$ (any axis if this vector vanishes), $\sigma=\sgn s$, $f=(\sigma-a)/2$, $h=(\sigma-b)/2$ (so $\sigma f=|f|$, $\sigma h=|h|$), and for a constant $R_0\ge1$,
+\[
+\ell=\E\min(|s|,R_0)\,(|f|+|h|).
+\]
+\begin{lemma}\label{lem:Psi}
+For $z>0$ small and fixed there are constants $0<\underline k\le\overline K$, independent of the dimension, with $\underline k\,\ell\le\Psi\le\overline K\ell$ and $|\partial_\phi^2\Psi|\le\overline K\ell$.
+\end{lemma}
+\begin{proof}
+For $w\in\{f,h,f+h,f-h\}$ one has $\|P_mw\|_2^2\le C(m+1)\ell$: for each axial degree $i$, the transversal function $\E_sH_i(s)w$ has squared $L^2$ norm at most $C\ell$ (here $H_i=\mathrm{He}_i/\sqrt{i!}$; for $|s|\le1$ use $|H_i(s)|e^{-s^2/2}\le\E|G|^i/\sqrt{i!}\le1$, which follows from the Fourier representation of $\mathrm{He}_i(s)e^{-s^2/2}$ and from $(\E|G|^i)^2/i!=\Gamma(\tfrac{i+1}2)/(\sqrt\pi\,\Gamma(\tfrac i2+1))\le1$, together with the fact that, $|w|\le2$ having bounded density against $d\gamma$, a mass $m$ on a half-line has first moment at least a fixed positive multiple of $m^2$; for $|s|>1$ use Cauchy--Schwarz and $\E H_i^2=1$), and there are $m+1$ axial degrees. Let $m_1=\E|s|(|f|+|h|)=\|P_1(f+h)\|=c-\|P_1(a+b)/2\|\le c$. Since $\ell\le m_1\le c$, Cauchy--Schwarz gives $m_1\le\ell+\sqrt\ell\,(2\E(|s|-R_0)_+^2/R_0)^{1/2}$, and we fix $R_0$ so that $m_1^2\le\frac{3c}2\ell$.
+
+Writing $Q_z(w)=\langle w,R_zw\rangle$ and using $F_{\sigma\sigma}=c^2\phi$, the exact expansion of \eqref{eq:Psi} is
+\[
+\Psi/4=\langle f+h,R_z\sigma\rangle-\tfrac12Q_z(f+h)+(M-\tfrac12)Q_z(f-h).
+\]
+Now $R_z\sigma(s)=2\Phi(s\tan\phi)-1$, of modulus at least $\frac{7c}8z\min(|s|,R_0)$ for small $z$, while $Q_z(f+h)\le zm_1^2+O(z^3)\ell\le\frac{3c}2z\ell+O(z^3)\ell$, and the last term is non-negative. Hence $\Psi/4\ge(\frac c8z-O(z^3))\ell$. For the upper bounds, with $z$ fixed, $R_z\sigma$ and $\partial_\phi^2R_z\sigma$ are bounded by a constant times $\min(|s|,R_0)$, and the quadratic terms are controlled by the degree bound above and the geometric decay of the coefficients.
+\end{proof}
+By \eqref{eq:GPsi} and Lemma~\ref{lem:Psi} there is $A<\infty$, independent of the dimension, with
+\begin{equation}\label{eq:A}
+\mathcal G_q\Psi\ge-A\Psi\qquad(0\le q\le q_{\max}).
+\end{equation}
+
+\subsection{The comparison}
+Near $\theta=0$, with the same notation,
+\[
+g=2\langle f+h,K_r\sigma\rangle-4\langle f,K_rh\rangle\ge\frac{2cr\,m_1}{\sqrt{1+r^2}}-rm_1^2-O(r^3)\ell\ge\frac{cr}2\,\ell
+\]
+for all sufficiently small $r>0$, using $(K_r\sigma)'(s)=cr(1+r^2)^{-1/2}\exp(r^2s^2/(2(1+r^2)))$, $4\langle P_1f,P_1h\rangle\le\|P_1(f+h)\|^2$ and the degree bound for the other degrees. Fix $\theta_0\in(0,\theta_*)$ so small that this estimate holds on $(0,\sinh\theta_0]$; by Lemma~\ref{lem:Psi} it gives $g(\theta_0)\ge e_0\Psi$ with $e_0>0$; choose $b_0$ with $b_0^2>A$, and let
+\[
+p(\theta)=e_0\,\frac{\sinh(b_0(\theta_*-\theta))}{\sinh(b_0(\theta_*-\theta_0))}.
+\]
+\begin{theorem}\label{thm:compare}
+For all pairs with $|a|,|b|\le1$, in any dimension, and all $\theta_0\le\theta\le\theta_*$,
+\[
+g(\theta,a,b)\ \ge\ p(\theta)\,\Psi(a,b).
+\]
+\end{theorem}
+\begin{proof}
+In a finite dimension, $g-p\Psi\ge0$ at both endpoints: at $\theta_0$ by the choice of $e_0$, and at $\theta_*$ because $p(\theta_*)=0$ and $g\ge0$ on $[0,\theta_*]$ (when $\theta_*$ is the free-dimensional threshold this still holds in each finite dimension, the finite-dimensional supremum being at most the free one). If it were negative somewhere it would have a negative interior minimum in $(\theta,a,b)$: the ball is weakly compact and all forms are jointly weakly continuous, the Mehler operators having uniform finite-rank truncations. At that minimum $\mathcal H(g-p\Psi)\ge0$. But by \eqref{eq:Hg} and \eqref{eq:A},
+\[
+\mathcal H(g-p\Psi)=-(1+q)p''\Psi-p\,\mathcal G_q\Psi\le-\big[(1+q)b_0^2-A\big]p\Psi<0,
+\]
+strictly, because $g\ge0$ and a negative minimum force $p\Psi>0$. Contradiction. The constants do not depend on the dimension; countable dimension follows by conditional expectations onto finitely many coordinates, all forms being $L^2$-continuous.
+\end{proof}
+\begin{theorem}\label{thm:slope}
+For $0<\theta<\theta_*$ the only optimal pairs are common half-spaces. Every optimal pair $(a,b)$ at $\theta_*$ which is not a common half-space satisfies
+\[
+\frac{d}{d\theta}\langle a,K_{\sinh\theta}b\rangle\Big|_{\theta_*}-c^2\ \ge\ \frac{e_0b_0\,\Psi(a,b)}{\sinh(b_0(\theta_*-\theta_0))}>0 ,
+\]
+and $W'_-(\theta_*)=c^2<W'_+(\theta_*)$.
+\end{theorem}
+\begin{proof}
+\emph{Uniqueness on $(0,\theta_*)$.} On $(0,\theta_0]$ the near-zero estimate $g\ge\frac{cr}2\ell$, valid for all $0<r\le\sinh\theta_0$, shows that $g=0$ forces $\ell=0$. On $[\theta_0,\theta_*)$ Theorem~\ref{thm:compare} gives $g\ge p(\theta)\Psi$ with $p(\theta)>0$, and by Lemma~\ref{lem:Psi}, $\Psi=0$ only if $\ell=0$. Finally $\ell=0$ means $a=b=\sigma$ almost surely.
+
+\emph{The slope of a second optimiser.} Near $\theta_*$ the operators $K_{\sinh\theta}$ are differentiable in $\theta$ in operator norm, with bounded second derivative, because $\sinh\theta_*<1$ and the multipliers $\operatorname{Im}(i\sinh\theta)^k$ and their $\theta$-derivatives decay geometrically in $k$. Let $(a,b)$ be optimal at $\theta_*$ and not a common half-space. Then $g(\theta_*)=0$ and Theorem~\ref{thm:compare} gives $g(\theta)\ge p(\theta)\Psi$ for $\theta<\theta_*$; dividing by $\theta_*-\theta$ and letting $\theta\uparrow\theta_*$ gives the displayed inequality, since $-p'(\theta_*)=e_0b_0/\sinh(b_0(\theta_*-\theta_0))$ and $\Psi>0$.
+
+\emph{The one-sided derivatives.} $W'_-(\theta_*)=c^2$ because $W=c^2\theta$ on $[0,\theta_*]$. For every $\theta>\theta_*$ we have $W(\theta)>c^2\theta$, by the definition of $\theta_*$ and Theorem~\ref{thm:convex}; hence there are $\theta_i\downarrow\theta_*$ and pairs of signs $(a_i,b_i)$, in finite dimensions, with $\langle a_i,K_{\sinh\theta_i}b_i\rangle>c^2\theta_i$. By norm-continuity in $\theta$ and $W(\theta_*)=c^2\theta_*$, their values at $\theta_*$ tend to $c^2\theta_*$: the deficits $g_i(\theta_*)$ tend to zero. By local stability (Proposition~\ref{prop:unif} in a fixed dimension; in free dimension, the sharp local constant $(1-r^2)/\sqrt{1+r^2}$ of Appendix~\ref{app:local}, which is positive uniformly near $r_*$), pairs that win immediately to the right of $\theta_*$ cannot approach the common half-spaces: there is $\eta_0>0$ with $\langle a_i,P_1b_i\rangle\le c^2-\eta_0$ for all large $i$. If $\ell(a_i,b_i)\to0$ along a subsequence, both signs would converge in probability to a common half-space (split $|s|\le\delta$ and $|s|>\delta$), hence $\langle a_i,P_1b_i\rangle\to c^2$, a contradiction. So $\ell(a_i,b_i)\ge\ell_0>0$, and by Theorem~\ref{thm:compare} and Lemma~\ref{lem:Psi}, $g_i(\theta)\ge e\,(\theta_*-\theta)$ for $\theta$ slightly to the left of $\theta_*$, with $e>0$ independent of $i$. Taylor's formula at $\theta_*-\eta$, letting first $i\to\infty$ and then $\eta\downarrow0$, gives $\limsup_ig_i'(\theta_*)\le-e$; Taylor's formula at $\theta_*+\eta$ then gives $W(\theta_*+\eta)\ge c^2(\theta_*+\eta)+e\eta-O(\eta^2)$. Convexity provides the existence of the one-sided derivatives.
+\end{proof}
+\subsection{The second maximum exists}
+\begin{proposition}\label{prop:second}
+At $\theta_*$, in free dimension and in each fixed dimension $n\ge2$, there is an optimal pair of ordinary signs $(a,b)$ with $\langle a,P_1b\rangle\le c^2-\eta$ for some $\eta>0$; in particular it is not a common half-space.
+\end{proposition}
+\noindent\emph{Proof.} Take $\theta_i\downarrow\theta_*$ from the right and pairs of signs in finite dimensions with value strictly larger than $c^2\theta_i$. This is possible by Theorem~\ref{thm:convex} and by the definition of the last point. The value of these same pairs at the critical point tends to $c^2\theta_*$, by norm continuity and by the upper bound at that point. This is a maximising sequence at the critical point.
+
+Theorem~\ref{thm:localconst} and \S\ref{app:local-cases} give for $S_r$ the local constant $(1-r^2)/\sqrt{1+r^2}$, positive uniformly on an interior compact set around $r_*=\sinh\theta_*$. Hence there cannot be a subsequence with $\langle a_i,P_1b_i\rangle\to c^2$: there is $\eta>0$ such that eventually $\langle a_i,P_1b_i\rangle\le c^2-\eta$. The same argument holds in fixed dimension.
+
+In free dimension apply Theorem~\ref{thm:compact} to $K_{r_*}$, whose coefficients satisfy $t_{j+2}=-r_*^2t_j$. After common rotations a subsequence converges strongly to a pair of ordinary signs. In fixed dimension weak compactness suffices, together with the uniqueness of the best response to a nonzero analytic field, which forces signs in the limit and hence strong convergence. The limit pair attains the maximum and keeps $\langle a,P_1b\rangle\le c^2-\eta$. It is therefore separated from the whole orbit of common half-spaces. \qed
+
+Consequently $r_*<0.9515$ in free dimension and in each fixed dimension $n\ge2$, by Theorem~\ref{thm:rival}, and $r_*\ge2/3$ by Theorem~\ref{thm:23}. In fixed dimension the lower inequality is strict by coexistence at $r_*$ and uniqueness at $2/3$. In free dimension strictness needs the proof of Theorem~\ref{thm:23} for sequences whose value only tends to the half-space value; the estimates there have strict margins, but we do not write this out here.
+
+\section{The exact local constant of a Hermite multiplier}\label{app:local}
+Let $\gamma$ be the standard normal law, $c=\sqrt{2/\pi}$, $H_i=\mathrm{He}_i/\sqrt{i!}$ the orthonormal Hermite polynomials and $P_i$ the chaos projections. Take $T=\sum_{n\ge0}t_nP_n$ real, including even degrees if one wishes, with
+\begin{equation}\label{eq:loc-B0}
+\sum_{i\ge0}\sup_{n\ge i}|t_n|<\infty .
+\end{equation}
+Any finite degree or exponential decay will do. This is a sufficient regularity condition, with no claim of optimality. We work in free dimension.
+
+For $\sigma=\sgn s$ on a unit normal axis, define
+\[
+\Theta=\langle\sigma,T\sigma\rangle,\qquad
+p(s)=\frac{(T\sigma)(s)}{cs}\quad(s>0),\qquad
+\Lambda_j=\sum_{k\ge0}\frac{\binom{2k}k}{4^k}\,t_{j+2k}\quad(j\ge0).
+\]
+Extend $p$ by parity and put $p(0)=\Lambda_1$. Write $D=\langle a,Tb\rangle$, $D_1=\langle a,P_1b\rangle$. We have $D_1\le c^2$ by testing the first degree on the axis itself. There is equality precisely for the same half-space for both players.
+
+\begin{theorem}\label{thm:localconst}
+The best asymptotic constant around the whole orbit of half-spaces is
+\begin{equation}\label{eq:loc-B1}
+\boxed{\displaystyle
+\lim_{\eta\downarrow0}\ \inf_{0<c^2-D_1<\eta}
+\frac{\Theta-D}{c^2-D_1}
+=\min\left\{\inf_{s>0}p(s),\
+\Lambda_1-\sup_{j\ge0,\ j\ne1}|\Lambda_j|\right\}.}
+\end{equation}
+\end{theorem}
+The infimum runs over all pairs of signs in all dimensions. The formula also holds in the graded space of \cite{HJM}. For operators with odd degrees only, it suffices to use $j=3,5,\ldots$ in the supremum. The first term measures a one-sided change in an arbitrary strip. The second measures the displacements of the two boundaries. The exclusion of $j=1$ results from the choice of the common axis.
+
+The same lower estimate is uniform for a collection of operators that has a common majorant in \eqref{eq:loc-B0}, a common finite lower bound for $\inf p$, and in which $p(s)-p(0)\to0$ uniformly as $s\to0$. The last condition already follows from the common majorant.
+
+\subsection{Choice of axis and exact cost}\label{app:local-axis}
+We have $\E\sigma H_{2k+1}=cH_{2k}(0)/\sqrt{2k+1}$ by integration by parts and $H_{2k}(0)^2=\binom{2k}k/4^k$. The series for $T\sigma$ can be differentiated locally term by term. Indeed
+\[
+|H_i(s)|e^{-s^2/2}\le\E|G|^i/\sqrt{i!}\le1,
+\qquad G\sim N(0,1),
+\]
+by the Fourier formula of the normal. The last inequality follows from the recurrence of the absolute moments in steps of two. Thus $p$ is continuous, including at zero with the indicated value. The same argument, truncating the series, gives uniformity on compacts under the common majorant.
+
+Put $h=(a+b)/2$, $k=(a-b)/2$. Since $D_1=\|P_1h\|^2-\|P_1k\|^2$, when $D_1\to c^2$ we may orient $s$ along $P_1h$. Denote the other coordinates by $y$. Write
+\[
+f_a=(\sigma-a)/2=\sigma1_{S_a},\qquad
+f_b=(\sigma-b)/2=\sigma1_{S_b},\qquad
+[f]=\E_sf/c ,
+\]
+and square brackets always denote this normalised average over the axis. 
+We shall use $F_a=f_a$, $F_b=f_b$ and, for $i=a,b$,
+\[
+v_i=[F_i],\quad \lambda_i=[|s|1_{S_i}],\quad u_i=\E_y\lambda_i,
+\quad \bar u=u_a+u_b=1-\|P_1h\|/c .
+\]
+Hence $\bar u\to0$. For $\Pi_j$ transversal,
+\begin{equation}\label{eq:loc-B2}
+\Pi_1(v_a+v_b)=0,\qquad
+\frac{c^2-D_1}{c^2}=2\bar u-4u_au_b+4\|\Pi_1v_a\|^2 .
+\end{equation}
+We have $v_i^2\le\lambda_i$. Indeed the masses of the two half-axes subtract in $v_i$. On each half-axis the normalised density is at most $1/2$, so a mass $m$ has first moment at least $m^2$, filling the origin first. The same inequality holds after restricting to any set of radii. In particular the dipole deficit is comparable to $\bar u$. Also $\bar u\to0$ is equivalent to the two signs differing, with probability tending to zero, from some common half-space. In one direction separate $|s|\le\delta$ and $|s|>\delta$; in the other use Cauchy--Schwarz and the characterisation of $D_1$.
+
+Without approximation,
+\begin{equation}\label{eq:loc-B3}
+\frac{\Theta-D}{c^2}=2\sum_{i=a,b}\E_y[|s|p(s)1_{S_i}]
+-4\langle F_a,TF_b\rangle/c^2 .
+\end{equation}
+
+\subsection{The only part of the interaction that survives}\label{app:local-interaction}
+\begin{lemma}\label{lem:loc-B4}
+For each fixed $\delta\in(0,1]$ write $v_i^0=[F_i1_{\{|s|\le\delta\}}]$. As $\bar u\to0$, uniformly in the dimension,
+\begin{equation}\label{eq:loc-B4}
+\langle F_a,TF_b\rangle/c^2
+=\sum_{j\ge0}\Lambda_j\langle\Pi_jv_a^0,\Pi_jv_b^0\rangle
++o_\delta(\bar u).
+\end{equation}
+One may replace $v_i^0$ by $v_i$, even in a single one of the degrees of the sum.
+\end{lemma}
+\begin{proof}
+For a fixed axial degree $l$ and any fixed $j$,
+\[
+\|\Pi_j([H_lF_i]-H_l(0)v_i^0)\|_2=o_\delta(\sqrt{\bar u}).
+\]
+In the region $|s|\le d\le\delta$ use the oscillation of $H_l$ relative to the origin. The square of the sum of the masses on the two half-axes is at most $2\lambda_i$. Outside $d$, first truncate the polynomial to $|s|\le M$. The transversal function obtained has $1$-norm $O_{d,M,l}(\bar u)$ and bounded $\infty$-norm. By duality and hypercontractivity its degree-$j$ projection has $2$-norm at most $3^{j/2}$ times the $4/3$-norm, hence $O_{d,M,l,j}(\bar u^{3/4})$. In the remainder, by Cauchy--Schwarz with the weight $|s|$, the square of the $2$-norm is at most
+\[
+u_i\,[H_l^2\,1_{\{|s|>M\}}/|s|].
+\]
+Let $\bar u\to0$, then $M\to\infty$ and $d\downarrow0$. The same proof works for the constant moment outside $\delta$. For the graded space, the weight $j$ has ordinary degree at most $j$, so the hypercontractivity estimate is the same.
+
+To pass from the fixed terms to the series, uniformly in $l$,
+\[
+\|[H_lF_i]\|_2^2\le C\,u_i
+\]
+with $C$ absolute. For $|s|\le1$ use the Fourier bound and the sum of the masses. Outside, use Cauchy--Schwarz as above and $[H_l^2]=1/c$. In the axial and transversal decomposition of the bilinear form, the part omitted in $l+j>N$ is, by Bessel in $j$ and Cauchy--Schwarz, at most
+\[
+C\sqrt{u_au_b}\sum_{l\ge0}\sup_{n\ge\max(l,N+1)}|t_n|=o_N(1)\,\bar u .
+\]
+The same justification holds after replacing by $H_l(0)v_i^0$. Only the even $l$ remain, giving \eqref{eq:loc-B4}. All passages are uniform under the majorant of \eqref{eq:loc-B0}.
+\end{proof}
+
+\subsection{The lower bound}\label{app:local-lower}
+Put $p_*=\inf_{s>0}p(s)$, $\Lambda_*=\sup_{j\ne1}|\Lambda_j|$ and $\kappa=\min(p_*,\Lambda_1-\Lambda_*)$. Assume $p_*>-\infty$, since otherwise the one-sided control of \S\ref{app:local-attain} suffices. Split $\bar u=\bar u_0+\bar u_1$ by the radii up to $\delta$ and the remaining ones, and put $\omega(\delta)=\sup_{|s|\le\delta}|p(s)-\Lambda_1|$.
+
+In \eqref{eq:loc-B4}, for $j=1$ use the full moments. The contribution is $-\Lambda_1\|\Pi_1v_a\|^2$. For the remaining degrees the sum is at most $\Lambda_*\bar u_0/2$, since $\|v_i^0\|^2\le\E_y[|s|1_{S_i}1_{\{|s|\le\delta\}}]$. In \eqref{eq:loc-B3} this gives
+\[
+\frac{\Theta-D}{c^2}\ge 2(\Lambda_1-\Lambda_*-\omega(\delta))\bar u_0+2p_*\bar u_1
++4\Lambda_1\|\Pi_1v_a\|^2+o_\delta(\bar u).
+\]
+Since $\Lambda_1\ge\kappa$, \eqref{eq:loc-B2} gives the lower bound $\kappa$ in the limit, letting first $\bar u\to0$ and then $\delta\downarrow0$. The product $u_au_b$ is $O(\bar u^2)$. The proof is uniform under the conditions of the statement.
+
+\subsection{Attaining each of the alternatives}\label{app:local-attain}
+\emph{A strip.} Keep $b=\sigma$ and flip $a=\sigma$ only on a strip of width tending to zero near a radius $s_0>0$. The quotient is exactly the average of $p$ over the strip with density proportional to $|s|\,d\gamma$, and it tends to $p(s_0)$. Take the infimum afterwards. This argument includes $p_*=-\infty$.
+
+\emph{The boundary.} For $j\ne1$ take a unit transversal Hermite polynomial $Y=H_j(y)$, with $Y=1$ for $j=0$. Take
+\[
+a=\sgn(s+\epsilon Y),\qquad
+b=\sgn(s+\varsigma\epsilon Y),\qquad
+\varsigma=\sgn\Lambda_j
+\]
+with either sign at zero. On the given axis $u_a=u_b=\epsilon^2/4+o(\epsilon^2)$ and $v_a=-\epsilon Y/2+o_{L^2}(\epsilon)$, $v_b=-\varsigma\epsilon Y/2+o_{L^2}(\epsilon)$. The products with the first transversal degree are $o(\epsilon^2)$. Here one uses the direct expansion of $D_1$ before imposing the orientation of \eqref{eq:loc-B2}. Lemma~\ref{lem:loc-B4} does not need that orientation either. The linear part in \eqref{eq:loc-B3} is $\Lambda_1\epsilon^2+o(\epsilon^2)$. To justify the integration, the integral of $|T\sigma|$ between zero and a width $v$, against the normal, is $O(v^2)$, by continuity of the derivative near zero and by integrability away from it. Thus $Y^2$ dominates the relevant quotient. It follows that
+\[
+\frac{\Theta-D}{c^2-D_1}\longrightarrow\Lambda_1-|\Lambda_j|.
+\]
+This proves \eqref{eq:loc-B1}. In the common direction of degree one only the axis changes.
+
+\subsection{The damped case and a check}\label{app:local-cases}
+\emph{Damped K\"onig.} For $t_{2k+1}=(-\rho^2)^k$ and zero even degrees, $0<\rho<1$, we have
+\[
+\Lambda_{2j+1}=\frac{(-\rho^2)^j}{\sqrt{1+\rho^2}},\qquad
+(T\sigma)'(s)=\frac{c}{\sqrt{1+\rho^2}}
+\exp\left(\frac{\rho^2s^2}{2(1+\rho^2)}\right).
+\]
+The first formula comes from the binomial series, the second from Mehler's formula at the origin with correlation $i\rho$, or from the series of even Hermite polynomials. Hence $p_*=\Lambda_1$, and
+\[
+\boxed{\kappa_{\rm loc}=(1-\rho^2)/\sqrt{1+\rho^2}.}
+\]
+There is uniform quantitative stability on each compact subset of $(0,1)$.
+
+\emph{A check that distinguishes the mechanisms.} For the real noise $U_r$ restricted to the odd degrees, $0<r<1$, we have $\Lambda_{2j+1}=r^{2j+1}/\sqrt{1-r^2}$. The margin of the boundary displacements is positive. However $T\sigma$ is bounded and has the sign of $s$, hence $p_*=0$. The best constant of \eqref{eq:loc-B1} is zero. Flipping a distant strip destroys the would-be linear margin without destroying optimality. For $P_1$ alone the constant is one, as required by the identity $\Theta-D=c^2-D_1$.
+
+\begin{remark}
+The square of the masses on a half-axis makes it possible to control all forms of perturbation without assuming that the set is a graph. The localisation of the mass away from the plane survives in the linear part and disappears from the interaction at first order.
+The real-noise kernel and the imaginary one behave differently in the tails. A strictly favourable curvature in all normal deformations can coexist with local constant zero in the dipole metric.
+\end{remark}
+
+\section{The supremum is attained if normals of weights up to the degree of the form are admitted}\label{app:graded}
+
+\paragraph{Standard results used in this appendix and the next.} (Hypercontractivity and the null zero set of analytic functions are already used in Sections~3 and~5 and in Appendix~\ref{app:local}, with the same references.) Kolmogorov's zero--one law \cite[Theorem~2.5.3]{Durrett}; Gaussian hypercontractivity \cite[Theorem~11.23]{ODonnell}, in the form $\|X\|_q\le c(p,q)^n\|X\|_p$ for elements of the chaoses of degree at most $n$ \cite[Theorem~5.10]{Janson} (the constant $3^{j/2}$ between $L^4$ and $L^2$ corresponds to $\rho=1/\sqrt3$); the product formula for multiple Wiener--It\^o integrals \cite[Proposition~1.1.3]{Nualart}; the fourth-moment theorem \cite[Theorem~1]{NP} and its vector-valued version \cite{PT}; the fact that the zero set of a nonzero real-analytic function is null \cite{Mityagin}; ultraproducts of Hilbert spaces \cite{Heinrich}; and the holomorphic extension of functions smoothed by the Mehler semigroup \cite[Chapter~16]{Janson}. The graded Gaussian space is defined in \cite[\S3.1]{HJM} and \cite[\S2]{Jones}; the existence lemma of \cite{HJM} is stated for multiplier sequences of finite support, which is why the case of geometric decay is treated separately in Appendix~\ref{app:compact}.
+\begin{theorem}\label{thm:graded-max}
+If $T=\sum_{k=1}^mt_kP_k$ with real coefficients, the positive supremum of $\E[aTb]$ over Gaussian signs in free dimension is a \emph{maximum} in a space of independent normals, at most countably many, with integer weights from $1$ to $m$. In this space a product of Hermite polynomials of indices $r_i$ has degree $\sum_i\nu_ir_i$, where $\nu_i$ is the weight of the coordinate. The two signs can be taken to be mutual best responses. Any strict improvement in this space, using still other normals with weights, would imply a strict improvement in an ordinary finite dimension.
+\end{theorem}
+The step that matters for the game is that of the \emph{correlation}. A limit in law of each polynomial, taken in isolation, does not determine its Hermite projections. The proof keeps the same representation for the fields of the two players and for all the noisy copies. It is an independent deduction. We do not claim priority over compactness results for Gaussian chaos.
+
+\subsection{The easy inclusion}\label{app:graded-easy}
+A normal of weight $j$ can be approximated by
+\[
+n^{-1/2}\sum_{i=1}^nX_{i1}\cdots X_{ij}
+\]
+in independent blocks. For two entries with real correlation $z$, the joint central limit theorem gives two normals with correlation $z^j$. Use separate blocks for distinct coordinates. For signs that depend only on finitely many of them and whose discontinuity sets are null, this gives convergence of the correlation of the signs for each $0<z<1$. Approximation in $L^2$ by cylindrical signs with null boundary suffices for the others.
+
+For two signs $a,b$, the correlation curve has the series $\sum_{k\ge0}z^k\langle a,P_kb\rangle$, with sum of the moduli of the coefficients at most one. It is the Hermite expansion, valid with $z^{\nu_i}$ on each weighted normal. Convergence of the curves on $0<z<1$ implies convergence of each coefficient, by diagonal extraction, control of the tail by $z^N$ and uniqueness of the series. Hence every weighted value is approximated by ordinary values.
+
+\subsection{Distinguishing the elementary blocks from the products}\label{app:graded-blocks}
+To keep the same choice of limit in all computations, fix a free ultrafilter $\mathcal U$ on the natural numbers. One may think of $\lim_{\mathcal U}$ as a coherent choice of a cluster value for each bounded real sequence. It commutes with continuous operations on compacts and respects ordinary limits. For any finitely many conditions that hold in this limit with strict tolerance, there are ordinary indices that satisfy them simultaneously.
+
+Let $n_i$ be the dimensions under study. In degree $k$, gather the sequences of elements of the $k$-th chaos in dimension $n_i$ with bounded $2$-norm. Identify those that differ by a sequence whose norm tends to zero along $\mathcal U$. The inner product is the limit of the inner products. This space is a Hilbert space. To see completeness, from a Cauchy sequence extract terms with successive distances smaller than $2^{-j}$. At the indices where the first $l$ differences have norms smaller than $2^{1-j}$, use the representative of the most advanced term that satisfies these conditions, up to $l\le i$. The number of conditions satisfied tends to infinity along the ultrafilter, and the sum of the differences is uniformly bounded. This gives the limit.
+
+Call $\mathcal E_k$ the orthogonal complement of the closed span of
+\begin{equation}\label{eq:grd-D1}
+P_k(FG),\qquad F\text{ of degree }r,\quad G\text{ of degree }k-r,
+\quad 1\le r<k.
+\end{equation}
+The operators and products are applied at each index. For $k=1$ take the whole space. All the multiplications of bounded degree used here are continuous for these norms. This follows from the product formula below or from hypercontractivity.
+
+Use the convention $I_k(f)$ for the chaos of a symmetric tensor $f$, with $\|I_k(f)\|_2^2=k!\|f\|^2$. The identity we shall use is
+\begin{equation}\label{eq:grd-D2}
+I_{m_1}(f)I_{m_2}(g)=\sum_{r=0}^{\min(m_1,m_2)}
+r!\binom{m_1}r\binom{m_2}rI_{m_1+m_2-2r}(\operatorname{sym}(f\otimes_rg)).
+\end{equation}
+Here $\otimes_r$ sums over $r$ common indices. The identity follows from the product of two exponentials $\exp(\langle\xi_1,X\rangle-|\xi_1|^2/2)$, which is the exponential of the sum times $\exp(\langle\xi_1,\xi_2\rangle)$, by comparing coefficients and polarising. Cauchy--Schwarz bounds the norm of each contraction by the product of the norms. Iterating also gives bounds for all moments of fixed order.
+
+If $I_k(f_i)$ represents an element of $\mathcal E_k$, then, for every non-trivial split $r+(k-r)$, the matrix with $r$ indices on one side and the remaining ones on the other has \emph{operator norm tending to zero}. Indeed, if this norm did not tend to zero, we could take at each index the two corresponding singular vectors, normalised and symmetric in each group of indices. The term $r=0$ of the product formula \eqref{eq:grd-D2}, applied to the two tensors, would give a product \eqref{eq:grd-D1} with nonzero correlation. This contradicts orthogonality.
+
+\subsection{The elementary blocks are jointly Gaussian}\label{app:graded-gauss}
+Choose an orthonormal system in each $\mathcal E_k$. Take a finite family of their representatives, possibly repeated in Gaussian copies with fixed correlations $z_{\alpha\beta}$. The joint limit is Gaussian. Distinct coordinates of the basis are independent, and for the same coordinate of degree $k$ the correlation between copies is $z_{\alpha\beta}^k$.
+
+Here is a justification. Write $F_i=I_{k_i}(f_i)$ for the elements of the list, now omitting the index of the sequence. The copies can be written in the same Gaussian space by isometries of the respective linear spaces. This preserves the norms of the matrices of \S\ref{app:graded-blocks}. Every contraction between two of the tensors that uses at least one index and leaves some index free tends to zero in norm. Indeed, on one of the two sides the split is non-trivial, and the norm of the product of matrices is bounded by the operator norm on that side times the Hilbert--Schmidt norm of the other.
+
+Since the derivative of $I_k$ in a coordinate is $kI_{k-1}$ of the tensor with that index fixed, \eqref{eq:grd-D2} gives
+\begin{equation}\label{eq:grd-D3}
+k_i^{-1}\langle\nabla F_i,\nabla F_j\rangle-\E[F_iF_j]\ \longrightarrow\ 0\quad\text{in }L^2.
+\end{equation}
+All the non-constant terms contain precisely the preceding contractions. For degree one against degree one only the constant remains. The limit covariance is the one indicated by orthogonality and by the correlation of the copies.
+
+For $Y=\sum_i\lambda_iF_i$, Gaussian integration by parts gives
+$\E[F_if(Y)]=k_i^{-1}\E[f'(Y)\langle\nabla F_i,\nabla Y\rangle]$.
+It is the identity of the Ornstein--Uhlenbeck generator in degree $k_i$, also obtained from the Hermite recurrence. For the characteristic function $\chi(u)=\E e^{iuY}$, \eqref{eq:grd-D3} implies
+\[
+\chi'(u)+u\,\E[Y^2]\,\chi(u)=o(1)
+\]
+uniformly on compacts. Integrate from zero. One obtains the Gaussian limit for every combination. Convergence in law along the ultrafilter follows, for example, by compactness of the laws with bounded second moments and uniqueness of the characteristic function. The bounds on higher-order moments of \S\ref{app:graded-blocks} give convergence of the moments by uniform integrability.
+
+\subsection{The products rebuild all degrees and preserve the noise}\label{app:graded-products}
+Assign to each element of the basis of $\mathcal E_j$ an independent normal of weight $j$. A product of orthonormal Hermite polynomials in these normals, of total weight $k$, evaluated at the representatives of the basis, has ordinary degree \emph{at most} $k$. In fact the part below $k$ tends to zero in $L^2$. By \S\ref{app:graded-gauss}, the correlation of the product with its copy of parameter $z$ tends to $z^k$. Before the limit it is a polynomial of degree at most $k$ whose coefficients are the squares of the norms in each degree. Compare coefficients, for example at $k+1$ points.
+
+Thus evaluation gives an isometry from the weighted chaos of degree $k$ to the space of sequences of degree $k$, taking $P_k$ of the representatives. Mutual orthogonality comes from the joint moments of \S\ref{app:graded-gauss}. This isometry is surjective, by induction. The image contains $\mathcal E_k$ by construction. It also contains \eqref{eq:grd-D1}, because by induction the two factors are approximated by polynomials in the representatives. The product of these polynomials decomposes in the Hermite polynomials of the basis, and only the part of total weight $k$ survives $P_k$. Continuity of the product and closedness of the image conclude.
+
+For a finite list of fields we only need countably many normals. Each field is the limit of a sequence of finite combinations. For these, joint convergence in law with copies of any fixed correlation extends from \S\ref{app:graded-gauss} by $L^2$ approximation, testing first bounded Lipschitz functions.
+
+\subsection{The maximum}\label{app:graded-max}
+In finite dimension the maximum is attained. The ball $|f|\le1$ is weakly compact in $L^2$ and $T$ has finite rank. Choosing two successive best responses allows one to take signs. At a positive maximum the two fields are nonzero polynomials and the signs coincide almost surely with the signs of these fields. Take maxima in increasing dimensions. The values tend to $V$ by cylindrical approximation.
+
+Apply \S\ref{app:graded-products} to $\Xi_i=Tb_i$, $\Upsilon_i=Ta_i$. The weighted limits $\Xi,\Upsilon$ are polynomials of bounded degree in countably many normals, in the sense of the closed sum of the degrees. Both have norm at least $V>0$. Such a nonzero polynomial has a null zero set. Choose a monomial of highest ordinary degree with nonzero coefficient and condition outside its coordinates. The chosen top coefficient remains constant and nonzero, so the elementary fact in finite dimension applies.
+
+One concludes, for each $0<z<1$, that the correlations of $\sgn\Xi_i$ with the copy of $\sgn\Upsilon_i$ converge along the ultrafilter to those of the signs of $\Xi,\Upsilon$. The series argument of \S\ref{app:graded-easy} gives the value $V$ for the limit pair. The easy inclusion makes it a maximum. We may recompute the fields in the weighted model, where the signs are necessarily the best responses. There is no need to assume continuity of the sign map at zero.
+
+\begin{remark}
+The degree that disappeared in the ordinary limit can be identified by testing two copies. A new normal coming from a diffuse cubic tensor has the same marginal law as a linear normal and correlation $z^3$ instead of $z$.
+\end{remark}
+
+\section{When the higher weights disappear at a maximum}\label{app:compact}
+In this appendix $F,G$ denote the graded pair of the two players, not the chaos elements so named in Appendix~\ref{app:graded}.
+
+\subsection{Statement}
+We work with independent normals, in finite or countable dimension. The usual weight of each coordinate is one. In the graded space a coordinate may have integer weight $j\ge1$, and the degree of a product of Hermite polynomials is the sum of the indices multiplied by the weights. Write $P_n$ for the corresponding projections. Let $T=\sum_{n\ge0}t_nP_n$, real, nonzero. The value is
+\[
+V(T)=\sup_{a,b=\pm1}\langle a,Tb\rangle
+\]
+in free ordinary dimension.
+Passing to functions of modulus at most one gives the same supremum, by representing each function as an average of signs with independent randomisations on the two sides.
+
+\begin{theorem}\label{thm:compact}
+Suppose there are real numbers $u,v$ such that
+\begin{equation}\label{eq:cmp-A1}
+t_{n+2}=ut_{n+1}+vt_n\quad(n\ge0),\qquad |u|+|v|<1 .
+\end{equation}
+Then
+\begin{enumerate}
+\item The supremum is attained on ordinary Gaussians, allowing a countable number of coordinates.
+\item Every graded pair that attains the same value, even with functions of modulus at most one, consists of signs that depend only on weight one.
+\item From every maximising sequence of ordinary signs one can extract a subsequence which, after rotations common to the two players and extension by unused coordinates, converges in $L^2$ to an ordinary optimal pair.
+\end{enumerate}
+\end{theorem}
+In particular this holds for the whole family
+\[
+S_\rho=P_1-\rho^2P_3+\rho^4P_5-\cdots,\qquad 0<\rho<1,
+\]
+with $u=0$, $v=-\rho^2$, including the term $t_0=0$. We do not conclude that the number of coordinates needed is finite. Condition \eqref{eq:cmp-A1} is sufficient. We do not propose it as necessary for compactness.
+
+\subsection{The graded limit for coefficients tending to zero}\label{app:compact-limit}
+\begin{lemma}\label{lem:cmp-graded}
+For any $t_n\to0$, the supremum is attained by a graded pair of functions of modulus at most one. More precisely, given a sequence of pairs in increasing dimension, the simultaneous limit of all their projections in each degree, in the sense of \S\S\ref{app:graded-blocks}--\ref{app:graded-products}, gives a graded pair $F,G$ of modulus at most one with
+\begin{equation}\label{eq:cmp-A2}
+\langle F,P_nG\rangle=\lim_{\mathcal U}\langle a_i,P_nb_i\rangle
+\quad(n\ge0).
+\end{equation}
+Here $\mathcal U$ is a single free ultrafilter. The fixed-degree part of Appendix~\ref{app:graded} suffices. The finite-degree statement is not applied directly to an infinite series.
+\end{lemma}
+\begin{proof}
+In each degree use the surjective isometry of \S\ref{app:graded-products}, in the same bases for all projections of both players. Degree zero is that of the constants. Denote the images by $F_n,G_n$. All partial sums of the squared norms are at most one. Hence $F=\sum F_n$, $G=\sum G_n$ exist in $L^2$. A countable union of countable sets of coordinates suffices. The isometry gives \eqref{eq:cmp-A2}.
+
+It is essential to check the pointwise restriction. If $p$ is a polynomial in finitely many of the graded normals, denote by $p_i$ the same polynomial in the representatives of Appendix~\ref{app:graded}. The lower degrees that arise when a homogeneous Hermite polynomial is substituted tend to zero, as is proved there by the noisy copies. Thus
+\[
+|\E Fp|=\Big|\lim_{\mathcal U}\E a_ip_i\Big|
+\le\lim_{\mathcal U}\E|p_i|=\E|p|.
+\]
+The last equality uses the joint convergence in law and the boundedness of the second moments of the polynomials. By density, the inequality holds for every test in $L^2$. Test on the set where $|F|>1$, with the sign of $F$. Hence $|F|\le1$. Likewise for $G$.
+
+By Cauchy--Schwarz and Parseval the sum of the moduli of the correlation coefficients is at most one. The error from omitting the degrees above $N$ is, uniformly, at most $\sup_{n>N}|t_n|$. Therefore the value passes to the limit. Conversely, the normalised sums of products in independent blocks of \S\ref{app:graded-easy}, a construction that applies equally to functions of modulus at most one, approximate any graded pair in the coefficients of each degree. The same tail estimate gives the equality of the suprema. This proves the lemma. To obtain graded signs preserving \emph{all} the products in \eqref{eq:cmp-A2} one can use two independent uniform variables, each visible to only one player. The terms containing a private variable are orthogonal to the other player in each degree.
+\end{proof}
+
+\subsection{The algebra of the substitution}\label{app:compact-algebra}
+The sequence of \eqref{eq:cmp-A1} decays exponentially. If $\lambda=|u|+|v|<1$, the maximum of the moduli in each block of two successive terms falls at least by the factor $\lambda$ when advancing two places. For $\lambda=0$ there are only two possible terms. In particular $|t_n|\le C\alpha^n$ with $\alpha=\max(\sqrt\lambda,1/2)<1$, which is the hypothesis used in \S\ref{app:compact-equality}.
+
+In the ring of polynomials modulo $z^2-uz-v$, put
+\[
+z^j\equiv A_jz+B_j,\qquad (A_1,B_1)=(1,0),\qquad
+(A_{j+1},B_{j+1})=(uA_j+B_j,vA_j).
+\]
+Thus
+\[
+|A_j|+|B_j|\le\lambda\quad(j\ge2),
+\]
+since the recurrence step does not increase the sum and the first step gives $\lambda$. The functional $\mathsf L(z^n)=t_n$ annihilates all multiples of $z^2-uz-v$, by \eqref{eq:cmp-A1}. Consequently
+\begin{equation}\label{eq:cmp-A3}
+\mathsf L\Big(\prod_j(A_jz+B_j)^{m_j}\Big)=t_{\sum_jjm_j}.
+\end{equation}
+The formula allows repeated coordinates, with one factor per coordinate. There is no hypothesis on the real, complex or repeated nature of the roots.
+
+For each graded coordinate of weight $j\ge2$ introduce an ordinary coordinate $X$ and two Gaussian parameters $Z,W$ with correlation
+\[
+r_j=\frac{B_j}{1-|A_j|},\qquad |r_j|\le\lambda .
+\]
+Use independent blocks for different coordinates. For the two players substitute the graded coordinate respectively by
+\[
+\sqrt{|A_j|}\,X+\sqrt{1-|A_j|}\,Z,\qquad
+\sgn(A_j)\sqrt{|A_j|}\,X+\sqrt{1-|A_j|}\,W .
+\]
+Leave the coordinates of weight one intact. With the parameters fixed one obtains ordinary functions $F_Z,G_W$. Then
+\begin{equation}\label{eq:cmp-A4}
+\boxed{\ \langle F,T_{\rm grad}G\rangle=\E_{Z,W}\langle F_Z,T_{\rm ord}G_W\rangle.\ }
+\end{equation}
+To see this, give real correlation $z\in(-1,1)$ to the two copies of the ordinary coordinates $X$, keeping the parameters with the correlations above. The correlation of each new entry is $A_jz+B_j$. For products of orthonormal Hermite polynomials only equal multi-indices survive, by the Mehler kernel. Applying \eqref{eq:cmp-A3} to the correlation polynomial gives \eqref{eq:cmp-A4}. The passage from polynomials to $L^2$ is by the isometry of the substitutions after averaging and by the bounded norm of $T$.
+
+For K\"onig the formula is particularly simple. Weight $2k$ gives only correlation parameters $(-\rho^2)^k$. Weight $2k+1$ gives an ordinary coordinate with correlation factor $(-\rho^2)^k$, completed with independent noise. Everything above the first weight receives genuine noise.
+
+\subsection{Why equality eliminates all coordinates of higher weight}\label{app:compact-equality}
+We need two facts.
+
+\emph{Uniqueness of the best response.} If $|t_n|\le C\alpha^n$, $\alpha<1$, every nonzero field $\Xi=Tb$ is almost surely different from zero. Choose $\alpha<\beta<1$. Then $\Xi=U_\beta\xi$, where $U_\beta=\sum\beta^nP_n$ and $\xi\in L^2$. In any finite number of coordinates, conditioning on the remaining ones, the function is real analytic for almost every tail. Indeed, apply first $U_\beta$ in the tail and then the Mehler convolution in the chosen coordinates. For $L^2$ data the integral admits a local holomorphic continuation, by the Gaussian kernel and Cauchy. In each section the zero set has measure zero or the section is identically zero. Hence the event $\Xi=0$ is measurable, modulo null sets, with respect to the coordinates beyond the first $m$, for every $m$. The tail zero--one law concludes. In finite dimension the analytic property suffices.
+
+Thus, at a positive maximum, each function of modulus at most one is almost surely the sign of the field produced by the other. The positivity of the supremum comes from $T\ne0$, from the density of the span of signs and from the possibility of changing the sign of one player.
+
+\emph{Absence of common information without error.} For parameters $Z,W$ as in \eqref{eq:cmp-A4}, the subfamilies of centred variables that depend only on $Z$ and only on $W$ have maximal correlation at most $\lambda<1$. It suffices to expand in Hermite polynomials. Each non-constant multi-index carries at least one factor $r_j$. Hence every square-integrable variable that is simultaneously a function of $Z$ and of $W$ is constant. The argument also holds for $L^2$-valued functions, taking scalar products with a countable basis.
+
+Now suppose the left-hand side of \eqref{eq:cmp-A4} attains $V(T)$. Almost every pair on the right-hand side attains that same value. By uniqueness,
+\[
+F_Z=\sgn(T_{\rm ord}G_W)\quad\text{in }L^2.
+\]
+The left-hand side depends only on $Z$, the right-hand side only on $W$. Therefore $F_Z$ is constant as a function of the parameters, and likewise $G_W$. This step avoids assuming that the joint law of the parameters is equivalent to the product law in infinite dimension.
+
+It remains to return to the original function. In each coordinate of high weight the conditional average over $Z$ multiplies the Hermite polynomial of index $m$ by $|A_j|^{m/2}$. Therefore, denoting by $F_{\rm low}$ the average of $F$ over all coordinates of weight greater than one,
+\[
+\|\E_ZF_Z\|_2^2\le\|F_{\rm low}\|_2^2+\lambda\|F-F_{\rm low}\|_2^2 .
+\]
+The left-hand side is $\|F\|_2^2$, by the constancy and by the isometry. It follows that $F=F_{\rm low}$, and similarly for $G$. Since the sections are signs, so are the originals. The lemma of \S\ref{app:compact-limit} now proves the first two statements of the theorem.
+
+\subsection{Convergence is strong up to rotations}\label{app:compact-strong}
+Start from a maximising sequence. By \S\ref{app:compact-equality} the two limits of \S\ref{app:compact-limit} are signs of the same weight-one normals. Each of these normals corresponds to a sequence of linear forms whose scalar products converge along the ultrafilter to those of an orthonormal family. For each fixed number of forms, orthonormalise them at each index where the Gram matrix is sufficiently close to the identity. This changes the forms by $o(1)$ in $L^2$, and their fixed polynomials as well, by the boundedness of the Gaussian moments.
+
+Approximate $F,G$ simultaneously in $L^2$ by two polynomials $p_F,p_G$ in the first $m$ of these normals. For the corresponding polynomials $p_{F,i},p_{G,i}$ in the orthonormalised forms,
+\[
+\lim_{\mathcal U}\|a_i-p_{F,i}\|_2^2=1+\|p_F\|^2-2\langle F,p_F\rangle=\|F-p_F\|^2 ,
+\]
+and similarly on the other side. The last equality uses $\|F\|_2=1$. Choose approximations with error tending to zero and, for each one, an increasing index at which both estimates already hold with small error. Rotate the $m$ forms jointly onto the first axes of a fixed Gaussian space. The triangle inequality gives the strong convergence of the signs. This proves the third statement.
+
+\begin{remark}
+The algebraic condition enters only in \eqref{eq:cmp-A3}. The rigidity of equality comes from the impossibility for two observations with maximal correlation less than one to produce exactly the same non-constant random variable.
+Condition \eqref{eq:cmp-A1} is exactly the one needed for an affine substitution of this type already at weight two, which requires $|A_2|+|B_2|<1$. It suffices to test $z^nz^2$ for all $n$. This does not exclude substitutions of another kind.
+\end{remark}
+
+\begin{thebibliography}{99}
+\bibitem{BMMN} M.~Braverman, K.~Makarychev, Y.~Makarychev, A.~Naor, The Grothendieck constant is strictly smaller than Krivine's bound, \emph{Forum Math.\ Pi} 1 (2013), e4; FOCS 2011; arXiv:1103.6161.
+\bibitem{DR} A.~M.~Davie, A lower bound for $K_G$, unpublished manuscript, 1984; J.~A.~Reeds, unpublished manuscript, 1991.
+\bibitem{Heilman} S.~Heilman, An upper bound on Grothendieck's constant, arXiv:2606.00247 (2026).
+\bibitem{HJM} S.~Heilman, C.~Jones, G.~Malavolta, Primal/dual method for the Grothendieck constant, arXiv:2610.10477 (2026).
+\bibitem{Jones} C.~Jones, Regularity lemma for Gaussian polynomials, arXiv:2610.16180 (2026).
+\bibitem{JM} C.~Jones, G.~Malavolta, The Grothendieck constant is strictly larger than Davie--Reeds' bound, arXiv:2603.30039 (2026).
+\bibitem{Konig} H.~K\"onig, On an extremal problem originating in questions of unconditional convergence, in \emph{Recent Progress in Multivariate Approximation} (Witten-Bommerholz, 2000), Internat.\ Ser.\ Numer.\ Math.\ 137, Birkh\"auser, Basel, 2001, 185--192.
+\bibitem{Krivine79} J.-L.~Krivine, Constantes de Grothendieck et fonctions de type positif sur les sph\`eres, \emph{Adv.\ Math.} 31 (1979), 16--30.
+\bibitem{Krivine23} J.-L.~Krivine, A note about Grothendieck's constant, arXiv:2306.00995 (2023).
+\bibitem{Li} A.~Li, R.~Saha, A.~Xue, S.~Chaudhuri, A.~Klivans, P.~K.~Kothari, R.~Meka, The Grothendieck constant is less than $\frac{\pi}{2\log(1+\sqrt2)}-10^{-5}$, arXiv:2606.03991 (2026).
+\bibitem{Saha} R.~Saha, A.~Li, A.~Xue, S.~Chaudhuri, A.~Klivans, P.~K.~Kothari, R.~Meka, New lower and upper bounds for the Grothendieck constant, arXiv:2608.11158 (2026).
+\bibitem{XZ} X.~Xie, H.~Zhang, The K\"onig constant is one, arXiv:2608.14817 (2026).
+\bibitem{Durrett} R.~Durrett, \emph{Probability: Theory and Examples}, 5th ed., Cambridge University Press, 2019.
+\bibitem{NR} A.~Naor, O.~Regev, Krivine schemes are optimal, arXiv:1205.6415 (2012).
+\bibitem{ODonnell} R.~O'Donnell, \emph{Analysis of Boolean Functions}, Cambridge University Press, 2014.
+\bibitem{Janson} S.~Janson, \emph{Gaussian Hilbert Spaces}, Cambridge Tracts in Mathematics 129, Cambridge University Press, 1997.
+\bibitem{Nualart} D.~Nualart, \emph{The Malliavin Calculus and Related Topics}, 2nd ed., Springer, 2006.
+\bibitem{NP} D.~Nualart and G.~Peccati, Central limit theorems for sequences of multiple stochastic integrals, \emph{Ann.\ Probab.}\ 33 (2005), 177--193.
+\bibitem{PT} G.~Peccati and C.~A.~Tudor, Gaussian limits for vector-valued multiple stochastic integrals, in \emph{S\'eminaire de Probabilit\'es XXXVIII}, Lecture Notes in Math.\ 1857, Springer, 2005, 247--262.
+\bibitem{Mityagin} B.~S.~Mityagin, The zero set of a real analytic function, \emph{Math.\ Notes} 107 (2020), 529--530.
+\bibitem{Heinrich} S.~Heinrich, Ultraproducts in Banach space theory, \emph{J.\ reine angew.\ Math.}\ 313 (1980), 72--104.
+\end{thebibliography}
+\end{document}

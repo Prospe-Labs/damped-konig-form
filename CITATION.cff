@@ -15,4 +15,5 @@ preferred-citation:
   year: 2026
   month: 12
   notes: "Preliminary version, 14 December 2026"
-  url: "https://github.com/Prospe-Labs/damped-konig-form"
+  doi: "10.5281/zenodo.25231386"
+  url: "https://doi.org/10.5281/zenodo.25231386"

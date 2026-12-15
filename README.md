@@ -6,6 +6,9 @@ academic review pending. Written and verified by AI agents; see the section "Ver
 The note is [damped-konig-form.pdf](damped-konig-form.pdf) (26 pages); the source is
 [damped-konig-form.tex](damped-konig-form.tex).
 
+Archived on Zenodo: this version, [10.5281/zenodo.25231386](https://doi.org/10.5281/zenodo.25231386); all versions,
+[10.5281/zenodo.25231385](https://doi.org/10.5281/zenodo.25231385).
+
 ## What it is about
 
 For 0 < ρ ≤ 1 let S_ρ = Σ_k (−1)^k ρ^{2k} P_{2k+1}, where P_j is the projection onto the j-th Gaussian Hermite
@@ -35,4 +38,5 @@ locate the critical point of the family nor identify the optimiser after the tra
 Copyright © 2026 Prospe Labs. The text and the source of the note are released under the Creative Commons
 Attribution 4.0 International licence (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ ; the full text
 is in [LICENSE](LICENSE). Please cite as: Prospe Labs, "Loss of global
-optimality under local stability: the damped König form", preliminary version, 14 December 2026.
+optimality under local stability: the damped König form", preliminary version, 14 December 2026, Zenodo,
+https://doi.org/10.5281/zenodo.25231386 .

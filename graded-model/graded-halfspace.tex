@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{array,booktabs}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\emergencystretch=1.5em
+
+\title{The axial half-space is the unique maximiser\\ in a graded Gaussian model with grades one and three}
+\author{Prospe Labs}
+\date{Preliminary version, 15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $X$ be a standard normal variable of grade one and $Z=(Z_1,Z_2,\dots)$ an independent block of standard normal variables of grade three, of arbitrary dimension. Let $\Pi_\ell$ be the orthogonal projection onto the closed span of the Hermite products $H_n(X)H_\alpha(Z)$ with $n+3|\alpha|=\ell$, and, for $v=2757/10000$,
+\[
+ T=\sum_{m\ge0}(-1)^m(2m+1)\,v^m\,\Pi_{2m+1}.
+\]
+We prove that the norm of $T$ from $L^\infty$ to $L^1$ is $2/(\pi\sqrt{1+v})$ and that the only extremisers in the unit ball are $\pm\sgn X$. Equivalently, for all measurable $f,g$ with values in $\{-1,1\}$, $\langle f,Tg\rangle\le 2/(\pi\sqrt{1+v})$, with equality only for $f=g=\pm\sgn X$ almost surely. The two players are arbitrary: no symmetry, graph structure or dimension bound is assumed. The proof is analytic, with a finite amount of exact arithmetic. This is a statement about the graded model; it does not give a bound on the Grothendieck constant.
+\end{abstract}
+
+\section*{Introduction}
+
+\paragraph{The operator.} In the ordinary Gaussian space, where every coordinate has grade one and $\Pi_\ell$ is the projection onto the $\ell$-th Hermite chaos, the series above defines a bounded operator whose value on the half-space $w=\sgn X$ is
+\[
+ \langle w,Tw\rangle=\frac2\pi\sum_{m\ge0}\binom{2m}{m}\Big(-\frac v4\Big)^m=\frac{2}{\pi\sqrt{1+v}} .
+\]
+Operators of this kind, Hermite multipliers with alternating signs, are the objects behind K\"onig's bilinear form and the recent work on the real Grothendieck constant $K_G$ \cite{Konig,BMMN,HJM,JM}. By the standard argument (test the form on the normalised identity map in high dimension), a multiplier operator with first multiplier $1$ and $L^\infty\to L^1$ norm $N$ gives $K_G\ge1/N$. If half-spaces were extremal for the \emph{ordinary} operator at this value of $v$, the bound would be $K_G\ge\frac\pi2\sqrt{1+v}>1.7741$, above the best published lower bound $1.773$ \cite{HJM}. Whether they are is open.
+
+\paragraph{The graded model.} Heilman, Jones and Malavolta \cite{HJM} work in \emph{graded Gaussian spaces}, in which each variable carries a positive integer grade and a Hermite product is weighted by the sum of the grades of its factors; by a regularity lemma of Jones \cite{Jones}, such spaces contain the limits of Gaussian polynomials of bounded degree. The model of this note is the smallest graded space in which the difficulty of the ordinary problem is visible: one variable of grade one, the axis, and a block of independent variables of grade three, which play the role of a cubic chaos transversal to the axis. In the statement and proof below we say \emph{weight} for grade.
+
+\paragraph{Result.} In this model the axial half-space is optimal at $v=2757/10000$, against two completely free players, and it is the only optimiser (Theorem~\ref{thm:main}). The point is that the two players are free: the pair is not assumed symmetric, nor related by a reflection, nor given by graphs.
+
+\paragraph{What this note does not do.} It gives no bound on $K_G$. The independence and Gaussianity of the grade-three coordinates are hypotheses, and the model has a single coordinate of grade one. In the ordinary problem all transversal directions have grade one; there, the components that are dangerous in the proof below are no longer two cubic moments of the difference of the players but the whole third chaos of that difference, and the argument of this note does not apply. The theorem by itself does not allow one to replace the grade-three coordinates by cubics from the third chaos of an ordinary Gaussian space. The parameter $v$ is fixed; no claim is made here about other values, about stability, or about priority.
+
+\paragraph{Status of this note.} The proof was found with AI systems under human direction. Its logic was read line by line by an independent AI system of a different family, which also tested every intermediate inequality on $909$ explicit pairs of sign functions and searched for a counterexample; every numerical inequality (there are $107$) was recomputed by two independent implementations, in exact rational arithmetic or in interval arithmetic with outward rounding. \textbf{No human mathematician has refereed this note.} Please treat it as a claim to be checked; reports of errors are welcome at \texttt{prospedesk@gmail.com}.
+
+\input{proof-body}
+
+\begin{thebibliography}{9}
+\bibitem{BMMN} M.~Braverman, K.~Makarychev, Y.~Makarychev, A.~Naor, The Grothendieck constant is strictly smaller than Krivine's bound, \emph{Forum Math.\ Pi} 1 (2013), e4.
+\bibitem{HJM} S.~Heilman, C.~Jones, G.~Malavolta, Primal/dual method for the Grothendieck constant, arXiv:2610.10477 (2026).
+\bibitem{Jones} C.~Jones, Regularity lemma for Gaussian polynomials, arXiv:2610.16180 (2026).
+\bibitem{JM} C.~Jones, G.~Malavolta, The Grothendieck constant is strictly larger than Davie--Reeds' bound, arXiv:2603.30039 (2026).
+\bibitem{Konig} H.~K\"onig, On an extremal problem originating in questions of unconditional convergence, in \emph{Recent Progress in Multivariate Approximation} (Witten-Bommerholz, 2000), Internat.\ Ser.\ Numer.\ Math.\ 137, Birkh\"auser, Basel, 2001, 185--192.
+\end{thebibliography}
+\end{document}

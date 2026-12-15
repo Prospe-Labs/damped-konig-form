@@ -1,0 +1,617 @@
+\section*{The axial half-space theorem in the Gaussian model with weights 1 and 3}
+
+Let \(\gamma\) be the law of a family of independent standard normals \((X,Z_1,Z_2,\ldots)\), with a finite or countable number of coordinates \(Z_i\). Give weight one to \(X\) and weight three to each \(Z_i\). Denote by \(\Pi_\ell\) the orthogonal projection onto the closed subspace spanned by the Hermite products \(H_n(X)H_\alpha(Z)\) with \(n+3|\alpha|=\ell\). Fix \(v=2757/10000\) and define on \(L^2(\gamma)\)
+\[
+ T=\sum_{m=0}^{\infty}(-1)^m(2m+1)v^m\,\Pi_{2m+1}.
+\]
+The series converges in operator norm.
+
+\begin{theorem}\label{thm:main}
+For real measurable functions \(|f|,|g|\le1\) almost everywhere,
+\[
+ \boxed{\quad
+ \left|\int f\,Tg\,d\gamma\right|
+       \le \frac{2}{\pi\sqrt{1+v}} .
+ \quad}
+\]
+Equality holds if and only if \(f=\epsilon\,\operatorname{sgn}X\) and \(g=\eta\,\operatorname{sgn}X\) almost everywhere, with \(\epsilon,\eta\in\{-1,1\}\). The positive maximum requires \(\epsilon=\eta\).
+
+Equivalently, the real norm of \(T:L^\infty(\gamma)\to L^1(\gamma)\) is \(2/(\pi\sqrt{1+v})\). The only extremizers in the unit ball are \(\pm\operatorname{sgn}X\).
+\end{theorem}
+
+\begin{proof}
+For two signs and the positive maximum, the proof below (equation (29) and Sections 1--6) establishes the inequality and classifies equality. The value on the axis can be verified directly. For \(w=\operatorname{sgn}X\), the stability series \(\langle w,P_\rho w\rangle=(2/\pi)\arcsin\rho\) gives
+\[
+ \langle w,Tw\rangle
+ =\frac{2}{\pi}\sum_{m\ge0}\binom{2m}{m}(-v/4)^m
+ =\frac{2}{\pi\sqrt{1+v}} .
+\]
+Changing only the first sign handles the minimum.
+
+To pass to the unit ball write \(f=\int_0^1 f_s\,ds\), where \(f_s=2\,1_{\{f\ge2s-1\}}-1\), and proceed in the same way with \(g_t\). Bilinear continuity in \(L^2\) allows one to take the average of the values of the pairs \((f_s,g_t)\). If the average attains an extremum, almost every pair must attain that same extremum. Fixing first an admissible \(t\), the classification for signs determines \(f_s\) almost everywhere with a unique orientation. The same holds for \(g_t\). Finally, duality with \(f=\operatorname{sgn}(Tg)\), completing the zeros arbitrarily, gives the statement about the norm.
+\end{proof}
+
+\begin{remark}[Scope]
+The parameter is fixed. The independence and the Gaussianity of the weight-three coordinates are part of the hypotheses. The theorem by itself does not allow one to replace these coordinates by cubics of the third chaos of an ordinary Gaussian space.
+\end{remark}
+
+\section*{Two free signs in the Gaussian model with weights one and three}
+
+\textbf{Result and full proof.} The proof brings together the spectral comparison, the two extreme regimes, the interpolation argument and the arithmetic. The displayed equations keep the numbers (29)--(38) of our working notes. It is an analytic proof with finite arithmetic.
+
+\section*{Statement}
+
+Let \(X\) be a standard normal of weight one and \(Z\) an independent block of standard normals of weight three, of arbitrary dimension. In the product of uncountable dimension, every real measurable function depends, up to a null set, on a countable number of coordinates. Indeed, the sets that depend on countably many coordinates form a sigma-algebra that contains the cylinders. It suffices to apply this to the rational sublevel sets of a measurable version before completing the measure. A Hermite product of axial degree \(n\) and transverse degree \(j\) has weight \(l=n+3j\). In even weight \(T_t\) is zero. In odd weight it is multiplication by \(l(-1)^{(l-1)/2}t^{l-1}\). Fix \(v=t^2=0.2757\) and \(c=\sqrt{2/\pi}\).
+
+For any two measurable signs \(f_1,f_2\) with values in \(\{-1,1\}\),
+\[
+ \boxed{\qquad \langle f_1,T_t f_2\rangle\le B=\frac{c^2}{\sqrt{1+v}} .\qquad} \tag{29}
+\]
+Equality occurs exactly when \(f_1=f_2=\epsilon\operatorname{sgn}X\) almost everywhere, with \(\epsilon\in\{-1,1\}\).
+
+The distinction between the two kinds of coordinates is a hypothesis. For example, when applying the result to a problem on Gaussian chaoses, one would still have to justify replacing a cubic by an independent normal.
+
+\section*{Idea}
+
+Choose the axes according to the dipole of the half-sum of the reflected signs. The price of the distance from the boundary has a part that depends only on the normal coordinate \(U\). The danger is a cubic in the tangent coordinate \(V\), precisely where this price vanishes.
+
+There are two steps. First, keep \textbf{the two fifth-degree discounts} in the difference of the players. This allows one to remove the whole growing exponential from the field, paying a second-order term in the sine of the inclination. Second, put a floor on the normal price that rises in the tails of \(V\). Since the remaining field is affine in the free parameter, five weights can be interpolated. The convexity of \(x\mapsto1/x\) interpolates the matrix computation in the favourable direction. The final verification is one of polynomials, with no search over strategies and no sampling of inclinations.
+
+\section{From the bilinear form to the difference of two quadratic forms}
+
+Write \(F=\langle f_1,T_t f_2\rangle\). Reflect the second player in \(Z\), absorbing the reflection into the operator \(\mathscr L\). In odd ordinary degree \(d=n+j\), its multiplier is
+\[
+              (-1)^{(d-1)/2}(d+2j)v^{(d+2j-1)/2}.
+\]
+Take the odd part of each player under simultaneous inversion of the coordinates, without changing \(F\) or the dipoles. Let \(h,k\) be the half-sum and the half-difference after these operations. Then
+\[
+ |h|+|k|\le1,\qquad F=\langle h,\mathscr Lh\rangle-\langle k,\mathscr Lk\rangle .
+\]
+Denote the ordinary Gaussian noise by \(P_q\), with multiplier \(q^d\), and set
+\begin{gather*}
+ q=\sqrt{4/5},\quad\alpha=7v^3/q^5,\quad M_\pm=\pm\mathscr L-\alpha P_q,\\
+ \mathcal R_q=\langle h,M_+h\rangle+\langle k,M_-k\rangle,\quad C_q=B-\alpha c^2\arcsin q .
+\end{gather*}
+Borell's inequality for sets of half mass gives \(F-B\le\mathcal R_q-C_q\). Indeed, the stability of each \(h\pm k\) is at most \(c^2\arcsin q\), the stability of a linear sign. Every odd function bounded by one in absolute value is an average of odd signs, by rounding on a half-space and extending by oddness. Use the convexity of the stability.
+
+To recall the proof, let \(J(x,y)\) be the probability that two normals with correlation \(q\) lie below the quantiles of orders \(x,y\). By differentiation, \(J_{xy}>0\) and the Hessian with the cross entries multiplied by \(q\) equals
+\[
+ qJ_{xy}\begin{pmatrix}-s&1\\1&-1/s\end{pmatrix},
+ \qquad s=\varphi(\Phi^{-1}(y))/\varphi(\Phi^{-1}(x)).
+\]
+Here \(\Phi,\varphi\) are the normal distribution function and density. The matrix is negative semidefinite. In finite dimension, for \(u_t=P_{\exp(-t)}1_A\) and Gaussian vectors \(G,G'\) with correlation \(qI\), the derivative of \(E J(u_t(G),u_t(G'))\) is the negative of the expectation of this form on the gradients, by integration by parts. First regularize the indicator by \(\epsilon+(1-2\epsilon)1_A\) and take \(t>0\). Passing to the limits by dominated convergence, the joint probability of membership is at most \(J(1/2,1/2)\). The arcsine formula for linear signs follows from the angle between two axes in the plane.
+
+Write \(f[P]=E(fP)/c\), \(H_i={\rm He}_i/\sqrt{i!}\) for the orthonormal Hermite polynomials in \(X\), with \({\rm He}_i\) monic. The complete list of strictly positive coefficients of \(M_+,M_-\) is
+\[
+ \begin{array}{c|c|c}
+ &\text{types}&\text{respective upper bounds}\\\hline
+ h&X,\ Z,\ H_5&0.771,\ 0.598,\ 0.234\\
+ k&H_3,\ H_2 Z,\ H_7&0.644,\ 0.197,\ 0.030
+ \end{array}
+\]
+In \(h\) the coefficient of \(H_3\) is at most \(-1.010\). In \(k\), those of \(X,Z,H_5,H_4Z\) are at most \(-1.229,-1.056,-0.526,-0.293\). It suffices to substitute the multipliers. In degree three the first modulus after the two gains is \(7v^3<\alpha q^3\), in five there is equality for \(H_4Z\) in \(h\), in seven \(9v^4<\alpha q^7\) suffices. From nine on use \(9v^4<\alpha q^9\) and the ratio when going up two weights, at most \(11v/9<q^2\).
+
+\section{The small-dipole extreme}
+
+Set \(x=|h[X]|,\ y=\|h[Z]\|,\ r=\sqrt{x^2+y^2}\le1,\ D=1-r\). We shall prove
+\[
+            0.459x^2+0.361y^2\le0.2806\quad\Longrightarrow\quad
+                  \mathcal R_q<C_q .
+\]
+Given \(X\), let \(H=E_Zh,\ K=E_Zk,\ V_h=E_Z Zh/c,\ V_k=E_Z Zk/c\).
+We have \(H^2+K^2+\|V_h\|^2+\|V_k\|^2\le1\). For a function \(|f|\le1\) with mean \(m\), filling first the largest values in the direction of the dipole gives
+\(\|EZf\|/c\le I_m=\exp(-u^2/2)\), with \(u=\Phi^{-1}((1+|m|)/2)\). We have \(I_m^2\le1-m^2\), since \(m^2\) is the probability that two independent normals fall in the square \([-u,u]^2\), which is contained in the disc of radius \(\sqrt2u\). Apply this to \(h\pm k\) and take the average.
+
+Use three polynomials
+\[
+ P_0=H_5+0.55H_3,\quad P_1=H_3+0.45X+0.35H_5,\quad P_2=H_2+0.18+0.32H_4 .
+\]
+By the spectral table,
+\[
+ \mathcal R_q\le0.771c^2x^2+0.598c^2 y^2+0.030(E kH_7)^2+
+             A_0(EHP_0)^2+A_1(EKP_1)^2+A_2c^2\|EV_k P_2\|^2,
+\]
+where
+\begin{gather*}
+ A_0^{-1}=1/0.234-0.55^2/1.010,\quad
+ A_1^{-1}=1/0.644-0.45^2/1.229-0.35^2/0.526,\\
+ A_2^{-1}=1/0.197-0.18^2/1.056-0.32^2/0.293 .
+\end{gather*}
+This follows from the completing-the-square inequality
+\(\lambda s^2-\sum b_i u_i^2\le(s+\sum d_i u_i)^2/(1/\lambda-\sum d_i^2/b_i)\) with positive denominator. Here \(E|H_7|<0.500\) and the \(E|P_i|\) are less than \(0.3327,0.3004,0.4937\), respectively. By Cauchy with weights \(|P_i|\), and using also \(cx^2\le E|X|H^2,\ y^2\le E\|V_h\|^2\), the section inequality gives
+\[
+ \begin{split}
+  \mathcal R_q&\le0.0075+0.459x^2+0.361y^2+EM(|X|),\\
+ M(u)&=\max(0.04u+0.084|P_0|,\ 0.261|P_1|,\ 0.0675|P_2|,\ 0.020).
+ \end{split}
+\]
+The computation below gives \(EM<0.0948\), which suffices since \(C_q>0.3830\).
+
+\textbf{Details of the integration.} Denote the first two prices by \(A(u),B(u)\). Then
+\[
+ M(u)\le A(u)1_{u\le1.82}+B(u)1_{u\ge1.8}+(0.0224-0.094u)_+ .
+\]
+To check this, write \(P_0=u p(u^2),P_1=u d(u^2),P_2=e(u^2)\). The positive roots in \(u\) are \(1.09656\ldots,2.51751\ldots\) for \(P_0\), \(1.39800\ldots\) for \(P_1\) and \(0.94203\ldots\) for \(P_2\). Up to \(1.8\), \(0.04+0.084|p|\ge0.261|d|\). Before the first root of \(p\), the difference is \(F(s)=0.04+0.084p(s)+0.261d(s)=A_*+B_*s+C_*s^2\), with \(s=u^2\). By substituting the exact coefficients, \(A_*>0.02131625,\ |B_*|<0.03465805,\ C_*>0.01600719\). Hence \(F\ge A_*-B_*^2/(4C_*)>0.002556\). The minimum occurs at \(1.04046<u<1.04048\). Between the first roots of \(p,d\) the difference increases, and from the root of \(d\) up to \(1.8\) it is concave in \(s\) and positive at the endpoints. From \(1.82\) on, the two differences \(0.261d-0.04\pm0.084p\) are positive and increasing. Up to one the other two prices are at most \(0.0224\), while \(A\) is concave and dominates \(0.094u\) up to \(0.24\) and \(0.0224\) from there to one. From one to \(1.6\) we have \(0.0675e/u<0.039\), from \(1.6\) to \(1.82\) we have \(0.0675e/u<0.054<A/u\), and afterwards \(0.261d\ge0.0675e/1.82\).
+
+Integrating at the roots, the three parts of the envelope cost less than \(0.04413,0.04842,0.00214\). For \(H_7\) use the three positive roots between \(1.1544,2.3667,3.7504\) and these numbers plus \(0.0001\), and the tail primitive \(ce^{-u^2/2}{\rm He}_6(u)/\sqrt{5040}\). All these integrals use
+\[
+ m_0(t)=1-c\int_0^t e^{-s^2/2}ds,\quad m_1(t)=ce^{-t^2/2},\quad
+ m_j(t)=(j-1)m_{j-2}(t)+t^{j-1}m_1(t)
+\]
+for \(m_j(t)=E[|X|^j1_{|X|>t}]\).
+
+\section{The field and the sections}
+
+Outside the previous case \(r>0\). Set \(z=y^2/r^2\), so that
+\[
+              0\le D\le1-\sqrt{0.2806/(0.459-0.098z)}.               \tag{30}
+\]
+In this region choose the orientations and the first transverse normal so that
+\begin{gather*}
+ h[(X,Z_1)]=r(a,b),\qquad a=\sqrt{1-z},\quad b=\sqrt z,\\
+ U=aX+bZ_1,\quad V=bX-aZ_1,\qquad w=\operatorname{sgn}U .
+\end{gather*}
+If \(b=0\), any transverse normal will do, adding a dummy one if necessary. We have \(g=w-h,\ g[U]=D,\ g[V]=0,\ gU\ge0,\ |g|\le2\).
+
+Use
+\[
+ q=\sqrt{4/5},\quad \alpha=7v^3/q^5,\quad
+ \gamma=1-\alpha q-(1-3v)z,\qquad
+ B_z=\frac1{\sqrt{1+v}}-\frac{1-(1-3v)z}{\sqrt{1+v(1-(1-v)z)^2}} .
+\]
+Define
+\begin{gather*}
+ A=\frac{1-0.062791204186z-0.110108795814z^2}
+          {(1+v-(v-v^3)z)^{3/2}},\quad m=2A-4\alpha,\\
+ \chi_*(s)=\frac{1.025s}{1.5+1.15s},\quad R_\delta=U(\delta+\chi_*(U^2)).
+\end{gather*}
+The two decimal coefficients in the numerator of \(A\) are exact. The price parameters for the proof will be
+\[
+ W=\begin{cases}
+ \min(0.269D/a,\ 0.172D/a+0.00734),&z\le0.64,\\
+ \min(0.606D,\ 0.280D+0.01190),&z\ge0.64 .
+ \end{cases}                                                        \tag{31}
+\]
+At the common point both choices are valid. Introduce the column vectors
+\[
+ C=\binom{{\rm He}_3(X)}{{\rm He}_2(X)Z_1},\qquad
+ Q=(X,Z_1,{\rm He}_5(X),{\rm He}_4(X)Z_1)^\top ,
+\]
+and the matrices \(P=\operatorname{diag}(p/6,0.197/2)\),
+\(N=\operatorname{diag}(n_1,1.056,n_5/120,0.293/24)\), with
+\[
+\begin{array}{c|ccc}
+ &p& n_1&n_5\\\hline
+ 0\le z\le0.42&0.585&1.229&0.526\\
+ 0.42\le z\le1&0.572&1.300&0.598
+\end{array}
+\]
+Here and below set \(\mathcal K=k[C]^\top P k[C]-k[Q]^\top N k[Q]\).
+
+\begin{lemma}[Reduction lemma]
+For any real \(\delta\),
+\[
+ \frac{F-B}{c^2}\le \mathcal K-g[R_\delta]-
+  \left[B_z-0.00032z+(m-\delta)D-\gamma D^2-W\right].                \tag{32}
+\]
+The same inequality holds with \((\mathcal R_q-C_q)/c^2\) on the left.
+\end{lemma}
+
+\noindent\textit{Proof of the lemma.} Expanding around \(w\) we obtain
+\[
+ \mathcal R_q-C_q=-c^2 B_z-2\langle g,M_+w\rangle+
+                   \langle g,M_+g\rangle+\langle k,M_-k\rangle .
+\]
+Indeed, \(\langle w,\mathscr L w\rangle=c^2\partial_t\operatorname{arsinh}(ta^2+t^3b^2)\) by the Hermite series of the sign. To see the two field formulas, apply Mehler with correlations \(it,it^3\) in the two coordinates and differentiate the imaginary part in \(t\). In the series this gives precisely the multipliers of \(\mathscr L\). The series converge locally in \(L^2\) for \(|t|<1\). The formula for the sign at a point is the continuation of \(2\Phi((\rho_1 aX+\rho_2 bZ_1)/\sqrt{1-\rho_1^2a^2-\rho_2^2b^2})-1\). The one for the integrated product is the continuation of the arcsine. To justify the first, take Hermite coefficients with real correlations in a neighbourhood of zero and continue along \((it,it^3)\). The denominator does not vanish on this path and the formula is locally in \(L^2\), since \(a_1^2+b_1^2=(d-1)/d<1/2\) on the segment used. One obtains, with \(d=1+va^2+v^3b^2\),
+\[
+ \begin{split}
+ \mathscr Lw&=c(AU+C_1 V)\exp((a_1U+b_1V)^2/2),\\
+ C_1&=ab(1-3v-2v^2a^2-2v^3b^2)/d^{3/2},\\
+ a_1&=t(a^2+vb^2)/\sqrt d,\qquad b_1=t(1-v)ab/\sqrt d .
+ \end{split}
+\]
+One may take \(t>0\) since the operator depends only on \(t^2\). We have \(A>0.67,\ 0\le a_1<0.53,\ 0\le b_1<0.20\) and \(0\le C_1,\ C_1^2\le0.0032 z\), using \((1-z)(0.021+0.111z)^2<0.0032\). The part of the exponential minus one can only reduce \(g[\mathscr Lw]\) if \(UV<0,\ |U|<C_1|V|/A\). There \(|a_1U+b_1V|\le0.20|V|\) by opposition of the signs, since \(a_1 C_1/A\le0.53\sqrt{0.0032}/0.67<0.045\) and \(b_1\le0.20\). Integrating the triangle \((C_1|V|-A|U|)_+\) over that half-axis of \(U\), with density at most \(c/2\) and \(|g|\le2\), we get
+\[
+  2\langle g,\mathscr Lw\rangle/c^2\ge
+       2AD-C_1^2[(1-0.20^2)^{-3/2}-1]/A\ge2AD-0.00032z .
+\]
+For the ordinary noise, \(P_q w=2\Phi(2U)-1=2cU\int_0^1 e^{-2U^2x^2}dx\). We have
+\[
+ 4\alpha(1-I(2s))\ge \chi_*(s),\qquad I(t)=\int_0^1 e^{-t x^2}dx .
+\]
+Indeed \(I+2tI'=e^{-t}\). On the other hand \(J=1-t/(3+1.15t)\) satisfies \(J+2tJ'\ge e^{-t}\), since \(e^t(9-2.1t+0.1725t^2)\ge(3+1.15t)^2\) by comparison of coefficients, using \(9-2.1n+0.1725n(n-1)>0\). Integrate the derivative of \(\sqrt t(J-I)\) and use \(4\alpha>1.025\). Thus
+\[
+ 2\langle g,M_+w\rangle/c^2\ge (m-\delta)D+g[R_\delta]-0.00032z .
+\]
+
+In the quadratic terms, the dipole of \(g\) costs \(\gamma D^2\) after dividing by \(c^2\). In \(k\) keep the discounts of the first and fifth degrees from the spectral table. Besides the form \(\mathcal K\) with initial coefficients \((p,n_1,n_5)=(0.644,1.229,0.526)\), we have to pay
+\begin{gather*}
+ G=0.234g[H_5]^2-1.010g[H_3]^2,\quad K_7=0.030k[H_7]^2,\\
+ T=0.197k[H_2N_\perp]^2-1.056k[N_\perp]^2-0.293k[H_4N_\perp]^2 .
+\end{gather*}
+Write \(Z_\perp=(Z_i)_{i\ge2}\) for the remaining transverse coordinates in the orthonormal basis whose first coordinate is \(Z_1\), and interpret \(k[H_2 Z_\perp]\) componentwise. Here \(N_\perp\) is the normal in the direction of \(k[H_2Z_\perp]\), or a dummy normal. The two directions \(Z_1,N_\perp\) are orthogonal and the coefficients of \(H_5\) in \(h\) and in \(k\) are distinct.
+
+\subsection{Section lemma}
+
+The notation of this lemma is local. In particular \(t\) is now a quotient and \(N\) a normal variable.
+
+\begin{lemma}
+Let \(U=\mu+bZ_1,\ \mu\ge0,\ b>0\), \(Z_1\) and \(N\) independent standard normals, \(w=\operatorname{sgn}U\) and \(|f|\le1\) arbitrary. Set
+\begin{gather*}
+ t=\mu/b,\qquad H=2\Phi(t)-1,\qquad I=e^{-t^2/2},\\
+ Y_0=c\mu/H,\quad L=I+tH/(2c),\quad Y_1=b(L+\sqrt{L^2-1}) .
+\end{gather*}
+At zero use \(Y_0=b\). Then
+\[
+ \boxed{\quad E[(w-f)U]/c\ge
+         \frac{Y_0}{2c^2}(H-Ef)^2+\frac{Y_1}{2c^2}(ENf)^2 .\quad}   \tag{S}
+\]
+The first coefficient is maximal and, with it fixed, so is the second. We may replace \((ENf)^2\) by the squared norm of the whole dipole perpendicular to \(Z_1\), choosing the normal \(N\) in that direction. In particular,
+\[
+ Y_0\ge\max(b,c\mu),\qquad Y_1\ge\max(b,1.09\mu).
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(m=Ef,\ x=EZ_1 f/c,\ y=ENf/c,\ I_m=\exp[-(\Phi^{-1}((1+m)/2))^2/2]\). Filling the normal in the direction of the dipole gives \(x^2+y^2\le I_m^2\), with the circle attainable by shifted half-spaces. Subtracting the \(Y_0\) term and dividing by \(b\), (S) is equivalent to
+\[
+                 x+\tfrac{k}{2}y^2\le I+\frac{t}{2cH}(H^2-m^2),
+             \qquad k=Y_1/b .                                      \tag{S'}
+\]
+As a function of \(s=m^2\), \(I_m\) is concave and \(I_m^2\) is convex. With \(r=\Phi^{-1}((1+|m|)/2)\) the derivatives are \(-r/(2c|m|)\) and \(-r e^{-r^2/2}/(c|m|)\). The first decreases since \(|m|/r=c\int_0^1 e^{-r^2u^2/2}du\) decreases. The second increases since \(|m|e^{r^2/2}/r\) increases by the same formula. The right-hand side of (S') is the tangent to \(I_m\) at \(H^2\), hence at zero \(L\ge1\).
+
+The maximum of the left-hand side on the disc is \(I_m\) if \(k I_m\le1\), and \((k I_m^2+1/k)/2\) otherwise. In the first region the tangent suffices. In the second, the difference between the right-hand side and the maximum is concave in \(m^2\). On the boundary it has already been paid, and at zero it is zero because \(k+1/k=2L\). This proves (S).
+
+For the optimality of \(Y_0\), choose \(f=\operatorname{sgn}(Z_1-t)\), which gives \(m=-H,\ x=I,\ y=0\). At \(t=0\) take shifts tending to zero. At the endpoint \(m=0\) of (S') the vector \((1/k,\sqrt{1-1/k^2})\) realizes the other contact. For \(k=1\) the formula for the maximum directly excludes any increase. At \(b=0\), with \(\mu>0\), the limits \(Y_0=c\mu,\ Y_1=\mu/c\) follow by continuity.
+
+\textbf{The constant 1.09.} The first inequality follows from \(H\le\min(1,ct)\). For the second it suffices, with \(\kappa=1.09\) and \(t\ge1/\kappa\), to check
+\[
+ F(t)=2e^{-t^2/2}+tH/c-\kappa t-1/(\kappa t)\ge0.
+\]
+We have \(F'=H/c-t e^{-t^2/2}-\kappa+1/(\kappa t^2)\) and
+\(t^3F''=t^5e^{-t^2/2}-2/\kappa\). The power times the exponential increases up to \(\sqrt5\) and decreases afterwards, so that \(F''\) has signs \(-,+,-\) and is positive from \(1.6\) to \(2\). At \(1.6\), \(F'<-0.060\). At \(1.8\), \(F>0.0179,\ 0<F'<0.0003\). It follows by convexity and the tangent at \(1.8\) that the interior minimum on the convex part exceeds \(0.0178\). On the first concave part the endpoint \(1/\kappa\) suffices, where \(2L-2\ge0\), together with the junction with the convex part. On the last one, \(F'\) decreases to \(1/c-\kappa>0\). For the pointwise computations it suffices to substitute \(H/c=\int_0^t e^{-s^2/2}ds\) and to use the alternating series up to the indices 14 and 15, also integrated.
+\end{proof}
+
+\subsection{Simultaneous payment}
+
+Apply (S) to \(h\pm k\) at each \(X\), with \(\mu=a|X|\) and \(N=N_\perp\), inverting the axis and the signs when necessary. By the average of the two inequalities, dropping the square in \(N_\perp g\),
+\[
+ d_0+d_1+d_2\le2D,\qquad
+ (d_0,d_1,d_2)=c^{-2}E\big(Y_0(E[g\mid X])^2,\ Y_0(E[k\mid X])^2,\
+                                      Y_1(E[N_\perp k\mid X])^2\big).
+\]
+We shall verify, for each line \(2\lambda D+\epsilon\) of (31),
+\[
+                    G+T\le \lambda(d_0+d_2)+\epsilon .
+\]
+For a polynomial \(R(X)\) use \(J_a(R)=E(R^2/|X|)/c,\ J_b(R)=ER^2\).
+By Cauchy,
+\(g[R]^2\le d_0\min(J_a/a,J_b/b)\), and the same with \(k,d_1\). For \(k[RN_\perp]^2\), use \(d_2\) and multiply \(J_a\) by \(c/1.09\). Ignore any term with zero denominator.
+
+As in \S2, complete squares. For \(G\) use \(R_s=H_5+sH_3\), with \(G\le M_s g[R_s]^2\), where \(M_{0.35}=0.241,\ M_{0.55}=0.252\) are upper bounds. For \(T\) use
+\begin{gather*}
+ Q_0=H_2+A'+0.4H_4,\quad A'=1/\sqrt2-0.4\sqrt{3/8},\\
+ M'=(1/0.197-(A')^2/1.056-0.16/0.293)^{-1},
+ \qquad T\le M' k[Q_0N_\perp]^2 .
+\end{gather*}
+We have \(J_a(R_{0.35})<0.557,\ J_b(R_{0.35})<1.123,\ M'J_a(Q_0)<0.1614\), using \(E|X|^{2j+1}/c=2^j j!\). Hence \(\lambda=0.1345/a\) and \(\lambda=0.303\) serve without remainder. For the latter use \(\min(x/a,y/b)\le\sqrt{x^2+y^2}\), with \((x,y)=0.241(0.557,1.123)\) for \(G\) and \((0.1182,0.197)\) for \(T\). The price \(0.197/b\) for \(T\) comes from dropping the two discounts.
+
+For the other two lines, extend the test \(R\) beyond \(|X|=u\) by the function in the table, keeping the parity. Let \(\widehat R\) be the result. The error in the moment is at most \(e=2E|R-\widehat R|/c\) in the first row and \(e=E|R-\widehat R|\) in the others, by \(|E[N_\perp k\mid X]|\le c\). There follow upper bounds obtained by replacing the monomials of the tails by the recursion \(m_j\) of \S2.
+
+\begin{center}
+\begin{tabular}{lrlcrrr}
+\(R\) & \(u\) & extension & \(M\) & \(M J_a(\widehat R)\) & \(M J_b(\widehat R)\) & \(Me^2\) \\\hline
+\(R_{0.55}\) & 2.9 & \(XR(u)/u\) & 0.252 & 0.0504 & 0.06173 & 0.00132 \\
+\(Q_0\) & 2 & \(\lvert X\rvert R(u)/u\) & \(M'\) & 0.08171 & & 0.001263 \\
+\(H_2\) & 1.8 & \(R(u)\) & 0.197 & & 0.09966 & 0.001497 \\
+\end{tabular}
+\end{center}
+
+In the last row dispense with the discounts of \(T\). The errors use positive differences on the half-axis \(X>u\), by monotonicity of the ratio to the continuation. With \(v_i<\lambda\), the expense is at most
+\[
+  (\sqrt{v_i d_i}+\sqrt{M e^2})^2\le
+        \lambda d_i+\frac{\lambda M e^2}{\lambda-v_i}.
+\]
+For \(\lambda=0.086/a\) use \(v_0=0.0504/a,\ v_2=0.05982/a\) from the first two rows after the factor \(c/1.09\). The sum of the remainders is less than \(0.00734\). For \(\lambda=0.14\) use \(v_0=0.0798\) by the norm of the pair in the first row and the better of the two prices of \(T\), at most \(v_2=\sqrt{0.05982^2+0.09966^2}\). With the larger of the remainders \(Me^2\) of the last two rows, the sum stays below \(0.01190\).
+
+\(\lambda d_1\) remains available. Up to \(z=0.42\) we have \(K_7\le0.0364d_1\), since \(J_a(H_7)=3429/5040\) and \(J_b(H_7)=1\). As \(J_a(H_3)=5/6,\ \lambda a\ge0.086\), at least \(1.2(0.086-0.0364)>0.059\) can still be removed from the third-degree coefficient. From \(0.42\) on, \(\lambda b\ge0.072\), using \(0.086\sqrt{0.42/0.58}\) up to \(0.64\) and \(0.14\sqrt{0.64}\) afterwards. By Bessel,
+\[
+             \lambda d_1\ge0.072\sum_{i=1,3,5,7}k[H_i]^2 .
+\]
+This pays \(K_7\), reduces the third degree and reinforces the discounts in degrees one and five. It gives exactly the conservative bounds in \(P,N\). This proves (32).
+
+\section{Near the half-space}
+
+Suppose \(0<D\le0.01\). In (32) use \(\delta=0\), whence \(g[R_0]\ge0\). By concavity of \(m\) and by the bounds of \S6.3,
+\[
+ m\ge0.363+0.215z,\qquad B_z\ge0.01448z+0.038z^2 .
+\]
+The first line of each branch of (31) gives \(W\le(0.269+0.527z)D\), by the chord of \(1/a\) up to \(0.64\). Hence the bracket of (32), divided by \(D\), exceeds
+\[
+                         0.086+1.10z+3.8z^2 .
+\]
+We shall pay \(\mathcal K\) with this value alone.
+
+Set \(G=(U,V)^\top\), \(n=(1,0)^\top,\ e=(0,1)^\top,\ d=k[U]\),
+\(T=k[UGG^\top]\) and \(\ell=2D(1-\log D)\). Since \(gU\ge|kU|\), the mass of \(|k|\) under the probability \(|U|dP_{\rm Gauss}/c\) is at most \(D\). For any standard normal \(Z'\) the tail of \((Z')^2\) under this probability is at most \(\exp(-s/2)\) at the threshold \(s\). Among sets of the same Gaussian probability as \(\{(Z')^2>s\}\), it is \(\{U^2>s\}\) that maximizes the integral of \(|U|\). It follows, for \(j=1,3\), that
+\[
+                        \|T-jdI\|_{\rm op}\le\ell-jD .
+\]
+Indeed, on a unit quadratic form we bound by the integral of \(|k|\,|(Z')^2-j|\). If the mass of \(|k|\) above \(j\) is \(p\), the bound by the tail is
+\(2p(1-\log p)-jp+j(D-p)\), increasing up to \(p=D\), since \(D\le e^{-j}\).
+
+There is also \(|k[{\rm He}_3(V)]|\le\sqrt{12D}\). Given \(V\), let \(m_V=E[k\mid V]\). Since the density of \(|U|\) is at most \(c\) and \(|k|\le1\), filling from zero gives \(E[|Uk|\mid V]\ge m_V^2/(2c)\). Apply Cauchy in \(V\), with \(E{\rm He}_3(V)^2=6\).
+
+Rotate \(k[C]\) to the basis \(U,V\). The result, by expansion, is
+\[
+ \begin{split}
+ &(T-3dI)(a^2n+2ab e)
+ +z\langle e,(T-dI)e\rangle n
+ +(4ab d+z k[{\rm He}_3(V)])e\\
+ &\hspace{30mm}{}+(-2ab n-a^2 e)k[V].
+ \end{split}
+\]
+The squared norm of the vector multiplying \(k[V]\) is \((1-z)(1+3z)\le4/3\). Since \(P\preceq0.0985 I\) and the discount of the dipoles dominates \(1.056\,k[V]^2\), completing the square leaves at most \(0.1126\) times the squared norm of the first line. We used \(0.0985/(1-0.0985(4/3)/1.056)<0.1126\).
+
+The first line divided by \(\sqrt D\) has norm at most
+\[
+ 0.822(1+z)+0.4\sqrt z+z\sqrt{1.022^2+12}
+                  \le0.822+0.4\sqrt z+4.435z .
+\]
+Indeed \((\ell-3D)/\sqrt D<0.822,\ (\ell-D)/\sqrt D<1.022\) by monotonicity, and the terms in \(n\) and \(e\) after the matrix term are orthogonal. For \(x=\sqrt z\), the difference
+\[
+ 0.086+1.10x^2+3.8x^4-0.1126(0.822+0.4x+4.435x^2)^2
+\]
+is greater than \(0.0099-0.0741x+0.235x^2>0\), using
+\(1.585x^2-0.4x\ge-0.026\) and the negative discriminant. This proves the strict loss. At \(D=0\), \(h[U]=1\) forces \(h=w,\ k=0\), and the loss is \(c^2 B_z\), positive for \(z>0\).
+
+\section{The intermediate region and the choice of the five weights}
+
+Suppose now \(D\ge0.01\) in (30).
+
+All the weights live in the same coordinates \(U,V\). Divide \(|V|\) into the six intervals with endpoints
+\[
+                   0,\ 1.6,\ 2,\ 2.4,\ 2.92,\ 3.5,\ +\infty .
+\]
+In each row \(i\) of the table, let \(r_i(V)\) be the value of the corresponding column. Write \(f_d(u)=u(d+\chi_*(u^2))\) and take
+\[
+             \Omega_i=\max\{|f_{\delta_i}(U)|,\ f_{\delta_i}(r_i(V))\}.
+\]
+
+\begin{center}
+\begin{tabular}{rrrrrrrrr}
+\(z_i\) & \(\delta_i\) & 1 & 2 & 3 & 4 & 5 & 6 & \(j_i\) \\\hline
+0 & \(-0.018\) & 0.21 & 0.21 & 0.21 & 0.21 & 0.21 & 0.21 & 0.000561 \\
+0.22 & 0.040 & 0.17 & 0.33 & 0.51 & 0.73 & 0.99 & 1.44 & 0.004766 \\
+0.42 & 0.080 & 0.19 & 0.41 & 0.65 & 0.98 & 1.41 & 2.22 & 0.011710 \\
+0.64 & 0.127 & 0.20 & 0.45 & 0.74 & 1.16 & 1.74 & 2.90 & 0.019166 \\
+0.85 & 0.170 & 0.23 & 0.53 & 0.89 & 1.46 & 2.30 & 4.07 & 0.034162 \\
+\end{tabular}
+\end{center}
+
+Between rows take the affine interpolation in \(z\) of \(\delta_i,\Omega_i,j_i\), denoted by \(\delta,\Omega,j\). From \(0.85\) up to one keep the last row. By \S6.1, \(E(\Omega_i-wR_{\delta_i})/c<j_i\). Since \(R_\delta\) depends affinely on \(\delta\),
+\[
+ \Omega\ge |R_\delta|,\qquad
+ E(\Omega-wR_\delta)/c<j,\qquad
+ \frac1\Omega\le\overline{\left(\frac1{\Omega_i}\right)}.             \tag{33}
+\]
+The bar interpolates the two adjacent values. Since the remaining field depends on a single coordinate, there is no angular interpolation error.
+
+\subsection{The two inequalities that finish the proof}
+
+Use the explicit matrix
+\[
+ L=\begin{pmatrix}
+ -1.12+0.33z&0.56ab&-0.087&-0.03ab\\
+ -0.55ab&-0.66+0.65z&0.048ab&-0.096+0.078z
+ \end{pmatrix},\qquad Y=C-LQ .
+\]
+The role of the matrix is to remove from the two cubic tests a combination of the four tests with discount. By \S\S6.2--6.3,
+\[
+ \begin{split}
+  LN^{-1}L^\top+\frac1c E\left[YY^\top
+                 \overline{\left(\frac1{\Omega_i}\right)}\right]&\preceq P^{-1},\\
+  j&< B_z-0.00032z+(m-\delta)D-\gamma D^2-W .
+ \end{split}                                                            \tag{34}
+\]
+In the first line \(Y\) is always computed at the actual \(z\). \textbf{Only the moments of the inverse weight} are interpolated. The matrix margin is verified by three polynomials of degree at most ten. In the second line only the extremes of \(D\) and the crossing of two lines are verified.
+
+For any vector \(\xi\) with two entries, write
+\(\xi^\top k[C]=\xi^\top L k[Q]+\xi^\top k[Y]\).
+Apply Cauchy in the sum of a Euclidean space and the space of functions, with the weights \(N,\Omega\). By (33)--(34),
+\[
+ (\xi^\top k[C])^2
+ \le(\xi^\top P^{-1}\xi)\left(k[Q]^\top N k[Q]+E(\Omega k^2)/c\right).
+\]
+Taking \(\xi=P k[C]\) we obtain \(\mathcal K\le E(\Omega k^2)/c\). Finally, pointwise,
+\[
+                       \Omega k^2+hR_\delta\le\Omega(|k|+|h|)\le\Omega .
+\]
+Hence \(\mathcal K-g[R_\delta]\le E(\Omega-wR_\delta)/c<j\). By (32) and (34), the loss is strict in this region. Together with \S\S2 and 4 this covers all pairs. If \(D=0\), the saturated dipole forces the two reflected players to be the same linear sign, and \(B_z>0\) for \(z>0\). Equality is the one indicated in (29).
+
+All the estimates hold in countable dimension. The directional projections are taken along square-summable vectors. The spectral formulas and Borell's comparison pass to the limit by conditional expectation on finitely many coordinates and continuity in \(L^2\). The odd parts can only saturate the dipole when the original signs coincide with them.
+
+\section{Arithmetic of the proof}
+
+The finite decimals used as data or as bounds are rationals. The verification is by primitives, products of polynomials and Bernstein coefficients. We give the rule for reproducing the tables and the bounds with slack. The sign in the interior of an interval is not inferred by evaluation on a set of points.
+
+For \(p(z)=\sum p_i z^i\) on \([l,r]\), the Bernstein coefficients of order \(n\ge\deg p\) that we use are
+\[
+ \mathcal{B}_j(p)=\sum_{k=0}^j
+ \frac{\binom jk}{\binom nk}(r-l)^k
+       \sum_{i\ge k}p_i\binom ik l^{i-k},\qquad 0\le j\le n .           \tag{35}
+\]
+It is the change of basis after substituting \(z=l+(r-l)t\). The polynomial lies between the smallest and the largest coefficients because the weights \(\binom nj t^j(1-t)^{n-j}\) are nonnegative and sum to one.
+
+\subsection{Integrals of one row of the table of \S5}
+
+One needs the cost \(J_i=E(\Omega_i-wR_{\delta_i})/c\) and the 21 moments
+\[
+       M_{kl}^{(i)}=\frac1c E\left[\frac{U^{2k}V^{2l}}{\Omega_i}\right],
+           \qquad k+l\le5 .
+\]
+Any moment with some odd exponent is zero. The symmetry in each coordinate comes from having removed the exponential. The measure of \(|U|\), with the integral already divided by \(c\), is \(e^{-u^2/2}du\) on \(u\ge0\). That of \(|V|\) also carries the factor \(c\).
+
+For a column of the row set \(d=\delta_i,\ r=r_i(V),\ s=r^2\) and
+\[
+ \ell=41/46,\quad h=30/23,\quad k_0=d+\ell,\quad
+ \tau=dh/k_0,\quad p=f_d(r)=r k_0(s+\tau)/(s+h).
+\]
+Indeed \(f_d(u)=u k_0(u^2+\tau)/(u^2+h)\). The weight is \(p\) up to \(r\), and \(f_d(u)\) afterwards. For \(d\ge0\) this is immediate. For \(d=-0.018\) the only height is \(p>0.002341\) at \(r=0.21\). Up to \(0.13\) the negative part in absolute value does not exceed \(0.018(0.13)\). Between \(0.13\) and \(0.21\) it is at most \(0.21(0.018-\chi_*(0.13^2))\). The positive part increases. In particular \(s+\tau>0\) in all uses.
+
+Write
+\[
+ I(r)=\int_0^r e^{-u^2/2}du,\qquad
+ K(t,s)=\int_s^\infty\frac{e^{-x/2}}{x+t}\,dx
+       =e^{t/2}E_1((s+t)/2),\quad E_1(y)=\int_y^\infty e^{-x}\frac{dx}x .
+\]
+With \(e=e^{-s/2}\), the cost of the column before multiplying by its probability is
+\[
+                  p I(r)-k_0(1-e)+\frac{\ell h}2[K(h,0)-K(h,s)].     \tag{36}
+\]
+It suffices to integrate \(p-f_d\) from zero to \(r\).
+
+For the moments of the normal coordinate, use
+\[
+ \begin{array}{ll}
+ B_0=I(r), & B_{k+1}=(2k+1)B_k-r^{2k+1}e,\\
+ A_0=2e, & A_{k+1}=2(k+1)A_k+2s^{k+1}e,\\
+ T_0=K(\tau,s), & T_{k+1}=A_k-\tau T_k.
+ \end{array}
+\]
+The integral of \(u^{2k}/\Omega_i\) on \(u\ge0\) with the measure above equals
+\[
+ \begin{split}
+ U_0^*&=B_0/p+
+ \{(h/\tau) K(0,s)+(1-h/\tau)K(\tau,s)\}/(2k_0),\\
+ U_k^*&=B_k/p+[A_{k-1}+(h-\tau)T_{k-1}]/(2k_0)\quad(k\ge1).
+ \end{split}                                                        \tag{37}
+\]
+In the tail set \(x=u^2\) and decompose \(x^{k-1}(x+h)/(x+\tau)\). No row has \(\tau=0\).
+
+In the tangent coordinate set
+\[
+ V_0(t)=1-cI(t),\qquad V_j(t)=(2j-1)V_{j-1}(t)+ct^{2j-1}e^{-t^2/2},
+ \qquad V_j(+\infty)=0 .
+\]
+In each column with endpoints \(t,t'\) add \(U_k^*(V_l(t)-V_l(t'))\) to obtain \(M_{kl}^{(i)}\). In (36) use \(V_0(t)-V_0(t')\). The first row is a single column from zero to infinity. As controls, intervals from below and from above follow. For the matrix use (37) with the precision of \S6.4, without rounding by the controls.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\(z_i\) & \(10^6 J_i\) & \(M_{00}^{(i)}\) & \(M_{05}^{(i)}\) \\\hline
+0 & (560.44, 560.45) & (115.606, 115.607) & (109247.84, 109247.85) \\
+0.22 & (4765.33, 4765.34) & (28.283, 28.284) & (3172.37, 3172.38) \\
+0.42 & (11709.64, 11709.65) & (16.979, 16.980) & (1774.13, 1774.14) \\
+0.64 & (19165.84, 19165.85) & (12.011, 12.012) & (1254.15, 1254.16) \\
+0.85 & (34161.10, 34161.11) & (8.887, 8.888) & (852.35, 852.36) \\
+\end{tabular}
+\end{center}
+
+In particular this includes \(J_i<j_i\) in all rows.
+
+\subsection{Proof of the matrix computation}
+
+Denote by \(M_{kl}\) the affine interpolation of the moments between the adjacent rows, constant after \(0.85\). Apply the linear form \(\mathcal E\) that sends \(U^{2k}V^{2l}\) to \(M_{kl}\) and the monomials with some odd exponent to zero. Set
+\[
+ S=LN^{-1}L^\top+\mathcal E\big[(C-LQ)(C-LQ)^\top\big],\qquad
+ A_*=6/p-S_{11},\quad B_*=2/0.197-S_{22},\quad S_{12}=ab\,C_* .
+\]
+In this section \(p,L,N,C,Q\) are the data of \S\S3 and 5. At the endpoints use \(C_*\) by polynomial continuation. The three polynomials have degree at most ten. Indeed, expand \(X=aU+bV,\ Z_1=bU-aV\). On the diagonals only even powers of \(a,b\) remain. In the cross entry the factor \(ab\) remains, since the two residuals have opposite parities under the transverse reflection, including the factor \(ab\) in the exchange terms. After removing the pairs \(a^2=1-z,\ b^2=z\), the product of two monomials of degree at most five gives at most degree five, besides the dependence of the two multipliers and of the interpolation.
+
+To reproduce the multiplication without Hermite rotations use
+\[
+ \mathcal E[X^i Z_1^j]=
+ \sum_{\substack{0\le k\le i,\ 0\le l\le j\\ k+l\ {\rm even}}}
+ \binom ik\binom jl(-1)^l a^{i-k+l}b^{k+j-l}
+             M_{(i+j-k-l)/2,(k+l)/2},                                \tag{38}
+\]
+for \(i+j\) even. The coefficient matrix of the two residuals in the list
+\((X,Z_1,X^3,X^2 Z_1,X^5,X^4 Z_1)\) has row \(i=1,2\) given by
+\[
+ (-3u_i-L_{i1}-15L_{i3},\ -v_i-L_{i2}-3L_{i4},\
+   u_i+10L_{i3},\ v_i+6L_{i4},\ -L_{i3},\ -L_{i4})
+\]
+with \(u=(1,0),v=(0,1)\) only in this formula. Multiply the rows, apply (38) and add \(LN^{-1}L^\top\). Below are bounds for \textbf{all} the coefficients (35), of order ten.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+Interval of \(z\) & \(A_*\) greater than & \(B_*\) greater than & modulus of the coefficients of \(C_*\) less than \\\hline
+0 to 0.22 & 1.69 & 4.15 & 3.45 \\
+0.22 to 0.42 & 0.87 & 6.12 & 3.05 \\
+0.42 to 0.64 & 0.62 & 6.58 & 2.85 \\
+0.64 to 0.85 & 0.60 & 7.23 & 2.35 \\
+0.85 to 1 & 1.16 & 7.56 & 0.85 \\
+\end{tabular}
+\end{center}
+
+Therefore \(A_*,B_*>0\) and \(A_* B_*-z(1-z)C_*^2>0\) in each row, using \(z(1-z)\le1/4\). This proves the first line of (34).
+
+\subsection{Proof of the scalar computation}
+
+We shall use the following upper bounds and lower bound
+\[
+ \begin{split}
+ B_z&\ge 0.01448z+0.041z^2+0.011z^3,\qquad
+ \gamma\le\Gamma=0.771-0.1729z,\\
+ D&\le d_+=0.2182-0.083z-0.013z^2 .
+ \end{split}
+\]
+For the first bound call \(b_*(z)\) the polynomial on the right. It is less than \(1/\sqrt{1+v}\). By (35), the polynomial
+\[
+ (1/\sqrt{1+v}-b_*)^2(1+v(1-(1-v)z)^2)-(1-(1-3v)z)^2
+\]
+has, at order eight on \([0,1]\), initial term zero and the eight remaining ones greater than, respectively, \(10^{-6}\) times \(3,55,189,431,754,1047,1083,542\). For the third bound use the first three positive terms of \((1-x)^{-1/2}\) in (30) with \(x=0.098z/0.459\).
+
+The number \(m=2A-4\alpha\) is concave. With \(A=n(z)/d(z)^{3/2}\) as in \S3, \(d=1+v-kz,\ k=v-v^3\), the sign of \(A''\) is that of
+\[
+ n''d^2+3kn'd+\tfrac{15}4 k^2 n .
+\]
+The three coefficients, in increasing order of power, are less than \(-0.176,-0.074,0.0018\), respectively. Therefore take \(m_*\) by interpolation of the lower bounds in the following table. The row labelled \(R\) gives upper bounds for \(1/a\), to be interpolated up to \(0.64\) by convexity.
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\(z\) & 0 & 0.22 & 0.42 & 0.64 & 0.85 & 1 \\\hline
+\(m_*\) & 0.3630 & 0.4313 & 0.4854 & 0.5336 & 0.5658 & 0.5784 \\
+\(R\) & 1 & 1.133 & 1.314 & 1.667 & & \\
+\end{tabular}
+\end{center}
+
+After \(0.64\) use \(R=1\) for the second price formula. Set
+\[
+ (p_1,p_2,e)=
+ \begin{cases}
+ (0.269,0.172,0.00734)&\text{up to }0.64,\\
+ (0.606,0.280,0.01190)&\text{from }0.64\text{ on} .
+ \end{cases}
+\]
+Then \(W\le\min(p_1RD,p_2RD+e)\), with the change at \(D=\kappa/R\), where \(\kappa=e/(p_1-p_2)\). This change lies between \(0.01\) and \(d_+\). To prove the second line of (34), by concavity in \(D\) of each branch it suffices to check three polynomials in \(z\). With \(j,\delta\) interpolated as in \S5, write
+\[
+ T(u,h,p,f)=(b_*-0.00032z-j-f)h^2+
+       (m_*-\delta-pR)uh-\Gamma u^2 .
+\]
+The following columns are strict lower bounds for \(10^6\) times all the coefficients (35) at the orders \(3,5,5\), respectively. If \(R=1\), order three can be used in the central column.
+
+\begin{center}
+\begin{tabular}{lrrr}
+Interval & \(T(0.01,1,p_1,0)\) & \(T(\kappa,R,p_1,0)\) & \(T(d_+,1,p_2,e)\) \\\hline
+0 to 0.22 & 34 & 2897 & 994 \\
+0.22 to 0.42 & 1066 & 3340 & 3042 \\
+0.42 to 0.64 & 2734 & 5109 & 3454 \\
+0.64 to 0.85 & 7513 & 1414 & 1045 \\
+0.85 to 1 & 12087 & 5747 & 6433 \\
+\end{tabular}
+\end{center}
+
+The central column multiplies the slack by \(R^2>0\). This finishes the scalar computation. As a control, in the first row of the first column the four coefficients multiplied by \(10^6\) are \(481.9,\ 34.97793\ldots,\ 249.52253\ldots,\ 1242.6618\).
+
+\subsection{Precision and reproduction of the constants}
+
+To make the computations independent of special-function libraries, there follow bounds sufficient to reproduce (36)--(38). We used rational arithmetic with outward rounding to 36 decimal places in the intermediate operations. The table data are deliberately wider than the intervals obtained.
+
+\begin{itemize}
+\item \(0.79788456080286535587<c<0.79788456080286535589\), for example by Machin's formula for \(\pi\) and the alternating series of the two arctangents. For \(I(r)\) integrate the series of \(e^{-u^2/2}\) up to index 96 and bound the error by the next integrated term. For the exponential of negative argument use the same order. For the positive arguments of \(e^{t/2}\), all less than one, use twice the first omitted term.
+\item For \(0<x\le24\), set \(S(x)=\sum_{n=1}^{96}(-x)^n/(n\,n!)\). A primitive of \(e^{-x}/x\) is \(\log x+S(x)\) with the series extended to infinity. At the indicated cut, enclose the series part between \(S(x)\) and \(S(x)+(-x)^{97}/(97\cdot97!)\). Thus \(E_1(x)\) is enclosed by the difference of the primitives at \(24\) and \(x\), adding between zero and \(e^{-24}/24\). This dispenses with Euler's constant. All the arguments of \(E_1\) in (36)--(37) are positive and less than 24.
+\item Reduce the logarithm by powers of two to \(1\le y\le2\). Use \(u=(y-1)/(y+1)\) and \(2\sum_{j=0}^{19}u^{2j+1}/(2j+1)\), with error at most \(3|u|^{41}/41\), including for \(\log 2\). For the radicals it suffices to enclose by squares.
+\end{itemize}
+
+The verification of the two polynomial tables reduces to (35). There is no truncation in the degrees of the game and no numerical estimate of an extremum by a grid.

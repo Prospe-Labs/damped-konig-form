@@ -33,6 +33,13 @@ being optimal, and how.
 It does not improve any bound on the Grothendieck constant: at ρ = 2/3 the half-space gives 1.6751. It does not
 locate the critical point of the family nor identify the optimiser after the transition.
 
+## Related note (15 December 2026)
+
+[graded-model/](graded-model/) holds a second, separate note: in a graded Gaussian model with one coordinate of
+grade one and a block of independent coordinates of grade three, the axial half-space is the unique maximiser of
+the form Σ_m (−1)^m (2m+1) v^m Π_{2m+1} at v = 2757/10000, against two free players. It gives no bound on the
+Grothendieck constant. It is not part of the Zenodo record above.
+
 ## Licence
 
 Copyright © 2026 Prospe Labs. The text and the source of the note are released under the Creative Commons
